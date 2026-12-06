@@ -1203,10 +1203,10 @@ Ti ricontatteremo su WhatsApp per confermare l'orario.`);
                 `*Riepilogo:*\n${elenco}\n` +
                 `*Totale indicativo:* ${totale.toFixed(2)} €`;
 
-  const url = `https://wa.me/{telefonoAzienda}?text=${encodeURIComponent(testo)}`;
+       const baseWa = "https://wa.me/" + "393471264163" + "?text=";
+  const url = baseWa + encodeURIComponent(testo);
   window.open(url, "_blank");
 }
-
 </script>
 </body>
 </html>
