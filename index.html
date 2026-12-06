@@ -834,7 +834,7 @@
           <label>Data indicativa preferita</label>
           <input type="date" id="did-data" class="input-field" required>
         </div>
-        <button type="submit" class="btn-primary">Invia Richiesta Prenotazione</button>
+        <button type="button" onclick="didatticaViaWhatsApp()" style="width:100%;padding:13px;border:none;border-radius:10px;background:#25D366;color:#fff;font-weight:700;font-size:0.95rem;cursor:pointer;">💬 Invia Richiesta su WhatsApp</button>
       </form>
     </div>
   </section>
@@ -1207,6 +1207,25 @@ Ti ricontatteremo su WhatsApp per confermare l'orario.`);
   const url = baseWa + encodeURIComponent(testo);
   window.open(url, "_blank");
 }
+  function didatticaViaWhatsApp() {
+  const form = document.querySelector("#tab-didattica form") || document.querySelector("form");
+  const inputs = form ? form.querySelectorAll("input, select") : [];
+  let dettagli = "";
+  inputs.forEach(el => {
+    if (el.value) {
+      const label = el.previousElementSibling ? el.previousElementSibling.innerText : el.id;
+      dettagli += `- ${label}: ${el.value}\n`;
+    }
+  });
+
+  const testo = "Ciao Fattoria di Ardea! Vorrei richiedere informazioni/prenotazione per la Fattoria Didattica:\n\n" +
+                (dettagli || "Richiesta visita / laboratorio didattico");
+
+  const baseWa = "https://wa.me/" + "393471264163" + "?text=";
+  const url = baseWa + encodeURIComponent(testo);
+  window.open(url, "_blank");
+}
+
 </script>
 </body>
 </html>
