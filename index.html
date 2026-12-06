@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2d4a22">
+<meta name="description" content="La Fattoria di Ardea: bottega agricola, adozione orti e fattoria didattica.">
+<title>La Fattoria di Ardea | Adotta il tuo Orto & Bottega Agricola</title>
+<style>
+  :root {
+    --forest: #2d4a22;
+    --forest-light: #3f6630;
+    --sage: #e8efe4;
+    --wood: #8b5a2b;
+    --wood-light: #b87c44;
+    --cream: #fbf9f5;
+    --card-bg: #ffffff;
+    --text-dark: #232820;
+    --text-muted: #616b5b;
+    --border: #dfd8cc;
+    --gold: #d49b27;
+    --red-taken: #b84a39;
+    --green-free: #3f6630;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    background-color: var(--cream);
+    color: var(--text-dark);
+    padding-bottom: 82px;
+    line-height: 1.45;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, var(--forest) 0%, #1e3316 100%);
+    color: #fff;
+    padding: 18px 16px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    border-bottom: 3px solid var(--wood-light);
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .brand h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+
+  .brand p {
+    font-size: 0.78rem;
+    color: #d5e2ce;
+    margin-top: 2px;
+  }
+
+  .cart-btn {
+    background-color: var(--wood);
+    color: #fff;
+    border: none;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+
+  .cart-badge {
+    background: #fff;
+    color: var(--wood);
+    border-radius: 50%;
+    padding: 1px 6px;
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+
+  /* Main container */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  .tab-section {
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .tab-section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Hero Banner */
+  .hero {
+    background: linear-gradient(rgba(45, 74, 34, 0.88), rgba(68, 43, 20, 0.88));
+    color: #fff;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+    border: 1px solid var(--wood-light);
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: #1e2219;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+  }
+
+  .hero h2 {
+    font-size: 1.35rem;
+    margin-bottom: 6px;
+  }
+
+  .hero p {
+    font-size: 0.88rem;
+    color: #eef4eb;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 6px rgba(45, 74, 34, 0.05);
+  }
+
+  .card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--forest);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-sub {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+    margin-bottom: 12px;
+    background: var(--sage);
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  /* 25 Orti Grid */
+  .orti-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .orto-box {
+    border-radius: 8px;
+    padding: 10px 4px;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.15s, border-color 0.15s;
+    user-select: none;
+  }
+
+  .orto-box.free {
+    background: #eef5ea;
+    border-color: #b7d1aa;
+    color: var(--forest);
+  }
+
+  .orto-box.free:hover {
+    transform: translateY(-2px);
+    border-color: var(--forest);
+  }
+
+  .orto-box.selected {
+    background: var(--forest);
+    color: #fff;
+    border-color: var(--gold);
+    transform: scale(1.03);
+  }
+
+  .orto-box.taken {
+    background: #f5ecea;
+    border-color: #e0c3be;
+    color: var(--red-taken);
+    cursor: not-allowed;
+    opacity: 0.8;
+  }
+
+  .orto-num {
+    font-weight: 800;
+    font-size: 0.92rem;
+    display: block;
+  }
+
+  .orto-status {
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* Configurator Form */
+  .config-panel {
+    background: #fcfaf6;
+    border: 1.5px solid var(--wood-light);
+    border-radius: 10px;
+    padding: 14px;
+    margin-top: 12px;
+  }
+
+  .plan-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 10px 0 14px;
+  }
+
+  .plan-card {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    cursor: pointer;
+    background: #fff;
+    position: relative;
+  }
+
+  .plan-card.active {
+    border-color: var(--wood);
+    background: #fdf6ee;
+  }
+
+  .plan-badge {
+    position: absolute;
+    top: -9px;
+    right: 8px;
+    background: var(--wood);
+    color: #fff;
+    font-size: 0.65rem;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 700;
+  }
+
+  .plan-name {
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--text-dark);
+  }
+
+  .plan-price {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--forest);
+    margin: 2px 0;
+  }
+
+  .plan-desc {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+
+  .veg-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+    margin: 8px 0 14px;
+  }
+
+  @media (min-width: 600px) {
+    .veg-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .veg-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 7px 9px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+
+  .veg-chip input {
+    accent-color: var(--forest);
+    width: 15px;
+    height: 15px;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    background: var(--forest);
+    color: #fff;
+    border: none;
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--forest-light);
+  }
+
+  .btn-wood {
+    background: var(--wood);
+    color: #fff;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Webcam Area */
+  .cam-login {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .input-field {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: #fff;
+  }
+
+  .cam-screen {
+    background: #182015;
+    color: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid var(--wood);
+    margin-top: 10px;
+  }
+
+  .cam-header {
+    background: #222d1e;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+  }
+
+  .live-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background: #e63946;
+    border-radius: 50%;
+    margin-right: 6px;
+    animation: pulse 1.3s infinite;
+  }
+
+  @keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+  }
+
+  .cam-viewport {
+    padding: 28px 16px;
+    text-align: center;
+    background: radial-gradient(circle at center, #2d4425 0%, #141c11 100%);
+    min-height: 210px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .cam-controls {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    padding: 10px;
+    background: #1f281b;
+  }
+
+  .cam-btn {
+    background: #2f3e29;
+    color: #e4ede0;
+    border: 1px solid #485e40;
+    padding: 7px 4px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .cam-btn.active {
+    background: var(--wood);
+    border-color: var(--gold);
+    color: #fff;
+  }
+
+  /* Shop Grid */
+  .filter-bar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+
+  .filter-pill {
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 18px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .filter-pill.active {
+    background: var(--forest);
+    color: #fff;
+    border-color: var(--forest);
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  @media (min-width: 600px) {
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .product-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .prod-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    width: fit-content;
+  }
+
+  .badge-ship {
+    background: #e6f0e2;
+    color: var(--forest);
+  }
+
+  .badge-local {
+    background: #f7ebd9;
+    color: var(--wood);
+  }
+
+  .prod-title {
+    font-weight: 700;
+    font-size: 0.96rem;
+    margin-bottom: 4px;
+  }
+
+  .prod-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .prod-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #f0ece3;
+    padding-top: 10px;
+  }
+
+  .prod-price {
+    font-weight: 800;
+    font-size: 1.02rem;
+    color: var(--forest);
+  }
+
+  /* Didattica Form */
+  .form-group {
+    margin-bottom: 12px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--text-dark);
+  }
+
+  /* Bottom Navigation Bar */
+  nav.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 2px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    height: 68px;
+    z-index: 150;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+  }
+
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: none;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    gap: 3px;
+  }
+
+  .nav-item.active {
+    color: var(--forest);
+    background: #f3f7f0;
+    border-top: 3px solid var(--forest);
+  }
+
+  .nav-icon {
+    font-size: 1.25rem;
+  }
+
+  /* Cart Drawer Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 200;
+    justify-content: center;
+    align-items: flex-end;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-sheet {
+    background: var(--cream);
+    width: 100%;
+    max-width: 600px;
+    border-radius: 18px 18px 0 0;
+    padding: 20px;
+    max-height: 85vh;
+    overflow-y: auto;
+    border-top: 4px solid var(--wood);
+  }
+
+  .cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+    font-size: 0.86rem;
+  }
+
+  .remove-btn {
+    background: none;
+    border: none;
+    color: var(--red-taken);
+    font-weight: 700;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .toast {
+    position: fixed;
+    top: 76px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--forest);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    z-index: 300;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <h1>🌿 La Fattoria di Ardea</h1>
+      <p>Orti con Webcam • Miele • Zafferano • Bottega Agricola</p>
+    </div>
+    <button class="cart-btn" onclick="openCart()">
+      🛒 Carrello <span class="cart-badge" id="cart-count">0</span>
+    </button>
+  </div>
+</header>
+
+<div id="toast" class="toast">Aggiunto al carrello!</div>
+
+<main>
+  <!-- TAB 1: ADOTTA UN ORTO -->
+  <section id="tab-orti" class="tab-section active">
+    <div class="hero">
+      <span class="hero-tag">Novità ad Ardea (RM)</span>
+      <h2>Adotta il tuo Orto rialzato e guardalo crescere in diretta</h2>
+      <p>Scegli il tuo cassone numerato, decidi cosa piantare, seguilo 24 ore su 24 dalla webcam dal telefono e ricevi il raccolto fresco a casa ogni settimana.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🌱 1. Scegli il tuo cassone (25 Orti Rialzati)</div>
+      <div class="card-sub">Tocca un cassone verde libero per personalizzare la semina e attivare l'abbonamento.</div>
+
+      <div class="legend">
+        <div class="legend-item"><span class="dot" style="background:#3f6630;"></span> Libero</div>
+        <div class="legend-item"><span class="dot" style="background:#d49b27;"></span> Selezionato</div>
+        <div class="legend-item"><span class="dot" style="background:#b84a39;"></span> Già adottato</div>
+      </div>
+
+      <div class="orti-grid" id="orti-grid"></div>
+
+      <div id="orto-config" class="config-panel" style="display:none;">
+        <div class="card-title" id="selected-orto-title">Configura Orto #01</div>
+        <div class="card-sub">2. Scegli la formula di abbonamento (include cura quotidiana, irrigazione, accesso webcam e 4 cassette mensili):</div>
+
+        <div class="plan-options">
+          <div class="plan-card active" id="plan-mensile" onclick="selectPlan('mensile', 85)">
+            <div class="plan-name">Piano Mensile</div>
+            <div class="plan-price">85 € <span style="font-size:0.75rem;font-weight:400;">/mese</span></div>
+            <div class="plan-desc">Rinnovo mensile • Webcam 24/7 + 1 cassetta/settimana</div>
+          </div>
+          <div class="plan-card" id="plan-trimestrale" onclick="selectPlan('trimestrale', 230)">
+            <span class="plan-badge">Più scelto • -25€</span>
+            <div class="plan-name">Piano Trimestrale</div>
+            <div class="plan-price">230 € <span style="font-size:0.75rem;font-weight:400;">/3 mesi</span></div>
+            <div class="plan-desc">1 vasetto di Miele di Ardea in omaggio + 12 cassette</div>
+          </div>
+        </div>
+
+        <div style="font-size:0.84rem;font-weight:700;margin-bottom:4px;">3. Seleziona fino a 6 ortaggi di stagione da piantare:</div>
+        <div class="veg-grid" id="veg-grid">
+          <label class="veg-chip"><input type="checkbox" value="Pomodori cuore di bue" checked> Pomodori</label>
+          <label class="veg-chip"><input type="checkbox" value="Zucchine romanesche" checked> Zucchine</label>
+          <label class="veg-chip"><input type="checkbox" value="Insalata misticanza" checked> Insalata</label>
+          <label class="veg-chip"><input type="checkbox" value="Basilico fresco" checked> Basilico</label>
+          <label class="veg-chip"><input type="checkbox" value="Melanzane tonde"> Melanzane</label>
+          <label class="veg-chip"><input type="checkbox" value="Peperoni dolci"> Peperoni</label>
+          <label class="veg-chip"><input type="checkbox" value="Cetrioli"> Cetrioli</label>
+          <label class="veg-chip"><input type="checkbox" value="Fagiolini"> Fagiolini</label>
+        </div>
+
+        <button class="btn-primary" onclick="addOrtoToCart()">Adotta questo Orto e vai al Carrello</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🚚 Come funziona la consegna</div>
+      <div class="card-sub" style="margin-bottom:0;">
+        • <strong>Consegna a domicilio settimanale:</strong> Gratuita tra Ardea, Pomezia, Aprilia e Roma Sud.<br>
+        • <strong>Ritiro al cancello in azienda:</strong> Ogni sabato mattina con possibilità di visitare dal vivo il tuo orto e gli animali.<br>
+        • <strong>Extra senza spese di spedizione:</strong> Puoi aggiungere uova fresche, miele, confetture o coniglio alla cassetta del tuo orto.
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: WEBCAM LIVE -->
+  <section id="tab-webcam" class="tab-section">
+    <div class="card">
+      <div class="card-title">📹 Area Riservata Webcam Orti</div>
+      <div class="card-sub">Area riservata: il collegamento alle telecamere e l’autenticazione degli abbonati devono essere configurati dal gestore prima della pubblicazione.</div>
+
+      <div class="cam-login">
+        <input type="text" id="cam-code" class="input-field" placeholder="Inserisci codice (es. ORTO2026)" value="">
+        <button class="btn-wood" onclick="unlockCam()">Accedi</button>
+      </div>
+
+      <div id="cam-container" class="cam-screen">
+        <div class="cam-header">
+          <div><span class="live-dot"></span> <strong id="cam-title">CAM 1 • Cassoni #01 – #06</strong></div>
+          <div style="color:#b7d1aa;">Ardea (RM) • Solare HD</div>
+        </div>
+        <div class="cam-viewport" id="cam-viewport">
+          <div style="font-size:2.4rem;margin-bottom:8px;">🌱☀️📹</div>
+          <div style="font-weight:700;font-size:1rem;" id="cam-desc">Inquadratura Live: Blocco Cassoni #01 – #06</div>
+          <p style="font-size:0.8rem;color:#c2d1bc;max-width:420px;margin-top:6px;">
+            Flusso video pronto per il collegamento RTSP/HLS della telecamera solare PTZ. Ogni cassone riporta la targhetta numerata ben visibile.
+          </p>
+        </div>
+        <div class="cam-controls">
+          <button class="cam-btn active" onclick="switchCam(1, '#01 – #06', this)">Cam 1 (#01-06)</button>
+          <button class="cam-btn" onclick="switchCam(2, '#07 – #12', this)">Cam 2 (#07-12)</button>
+          <button class="cam-btn" onclick="switchCam(3, '#13 – #19', this)">Cam 3 (#13-19)</button>
+          <button class="cam-btn" onclick="switchCam(4, '#20 – #25', this)">Cam 4 (#20-25)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: BOTTEGA & E-COMMERCE -->
+  <section id="tab-shop" class="tab-section">
+    <div class="card" style="padding-bottom:10px;">
+      <div class="card-title">🍯 Bottega Agricola & Spedizioni</div>
+      <div class="card-sub">Prodotti artigianali del nostro laboratorio spediti in tutta Italia e nel mondo, più freschi locali per ritiro o consegna di zona.</div>
+
+      <div class="filter-bar">
+        <button class="filter-pill active" onclick="filterProducts('all', this)">Tutti i prodotti</button>
+        <button class="filter-pill" onclick="filterProducts('export', this)">✈️ Spedizione Italia & Mondo</button>
+        <button class="filter-pill" onclick="filterProducts('local', this)">🏡 Freschi Locali (Ardea/Roma)</button>
+      </div>
+    </div>
+
+    <div class="product-grid" id="product-grid"></div>
+  </section>
+
+  <!-- TAB 4: FATTORIA DIDATTICA -->
+  <section id="tab-didattica" class="tab-section">
+    <div class="card">
+      <div class="card-title">🥖 Fattoria Didattica & Veranda con Forno a Legna</div>
+      <div class="card-sub">Esperienze per famiglie, bambini e scolaresche immersi nel verde di Ardea tra orti, api, animali da cortile, la cavalla e l'asinello.</div>
+
+      <div style="background:var(--sage);padding:12px;border-radius:10px;margin-bottom:14px;font-size:0.84rem;">
+        <strong>I nostri laboratori sotto la veranda in legno:</strong><br>
+        • <strong>Dal Chicco al Pane & Pizza:</strong> Impasto manuale e cottura nel forno a legna aziendale (18 € / partecipante).<br>
+        • <strong>Il Mondo delle Api & del Corbezzolo:</strong> Osservazione didattica e degustazione mieli (15 € / partecipante).<br>
+        • <strong>Incontro con gli Animali:</strong> Galline ovaiole, anatre mute, conigli, la cavalla e l'asinello (15 € / partecipante).
+      </div>
+
+      <form onsubmit="submitDidattica(event)">
+        <div class="form-group">
+          <label>Nome e Cognome / Scuola</label>
+          <input type="text" id="did-nome" class="input-field" required placeholder="Es. Famiglia Rossi / Scuola Primaria Ardea">
+        </div>
+        <div class="form-group">
+          <label>Telefono / WhatsApp</label>
+          <input type="tel" id="did-tel" class="input-field" required placeholder="Es. 333 1234567">
+        </div>
+        <div class="form-group">
+          <label>Laboratorio scelto e numero partecipanti</label>
+          <select id="did-lab" class="input-field">
+            <option>Dal Chicco al Pane & Pizza (Forno a legna)</option>
+            <option>Il Mondo delle Api, Lavanda e Zafferano</option>
+            <option>Giornata completa Fattoria Didattica + Animali</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Data indicativa preferita</label>
+          <input type="date" id="did-data" class="input-field" required>
+        </div>
+        <button type="submit" class="btn-primary">Invia Richiesta Prenotazione</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="switchTab('orti', this)">
+    <span class="nav-icon">🌱</span>
+    <span>Orti Webcam</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('webcam', this)">
+    <span class="nav-icon">📹</span>
+    <span>Live Cam</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('shop', this)">
+    <span class="nav-icon">🍯</span>
+    <span>Bottega</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('didattica', this)">
+    <span class="nav-icon">🥖</span>
+    <span>Didattica</span>
+  </button>
+</nav>
+
+<!-- CART MODAL -->
+<div class="modal-backdrop" id="cart-modal" onclick="closeCart(event)">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 style="color:var(--forest);">🛒 Il tuo Carrello</h3>
+      <button onclick="closeCart()" style="background:none;border:none;font-size:1.3rem;cursor:pointer;">✕</button>
+    </div>
+    <div id="cart-items"></div>
+    <div style="border-top:2px solid var(--border);padding-top:12px;margin-top:12px;">
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.08rem;margin-bottom:12px;">
+        <span>Totale Ordine:</span>
+        <span id="cart-total" style="color:var(--forest);">0,00 €</span>
+      </div>
+      <div class="form-group"><label for="cust-name">Nome e cognome</label><input type="text" id="cust-name" class="input-field" autocomplete="name" required placeholder="Nome e cognome"></div>
+      <div class="form-group"><label for="cust-email">Email per la conferma</label><input type="email" id="cust-email" class="input-field" autocomplete="email" required placeholder="nome@esempio.it"></div>
+      <div class="form-group"><label for="cust-cap">CAP di consegna</label><input type="text" id="cust-cap" class="input-field" inputmode="numeric" autocomplete="postal-code" required pattern="[0-9]{5}" maxlength="5" placeholder="00040"></div>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:.78rem;margin:10px 0"><input type="checkbox" id="cust-terms" required> Dichiaro di aver letto le condizioni di vendita e l’informativa privacy (da pubblicare e completare prima del lancio).</label>
+      <button class="btn-primary" id="checkout-btn" onclick="checkoutOrder()">Procedi al pagamento sicuro</button>
+      <p style="font-size:0.74rem;color:var(--text-muted);text-align:center;margin-top:8px">Il pagamento viene gestito da Stripe. L’ordine è confermato solo dopo la verifica del pagamento.</p>
+      <p id="checkout-error" role="alert" style="color:#a32d20;font-size:.82rem;margin-top:8px"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Stato 25 Orti (alcuni già occupati come esempio realistico)
+  const takenOrti = [2, 5, 8, 11, 14, 19, 22];
+  let selectedOrto = null;
+  let selectedPlan = { type: 'mensile', price: 85, label: 'Piano Mensile (85€/mese)' };
+  let cart = JSON.parse(localStorage.getItem('fattoria-cart') || '[]');
+
+  // Catalogo Prodotti (Export Mondo + Freschi Locali)
+  const products = [
+    {
+      id: 'zafferano',
+      name: 'Zafferano Purissimo di Ardea in Stimmi (1g)',
+      price: 28.00,
+      cat: 'export',
+      badge: '✈️ Spedizione Italia & Mondo',
+      desc: 'Raccolto a mano ed essiccato nel nostro laboratorio. Vasetto in vetro sigillato.'
+    },
+    {
+      id: 'miele-corbezzolo',
+      name: 'Miele Amaro di Corbezzolo (250g)',
+      price: 11.50,
+      cat: 'export',
+      badge: '✈️ Spedizione Italia & Mondo',
+      desc: 'Pregiato miele autunnale della macchia mediterranea di Ardea, non pastorizzato.'
+    },
+    {
+      id: 'miele-bosco',
+      name: 'Miele Millefiori di Bosco e Lavanda (500g)',
+      price: 9.50,
+      cat: 'export',
+      badge: '✈️ Spedizione Italia & Mondo',
+      desc: 'Raccolto dalle nostre 40 arnie tra il bosco ceduo e i campi di lavanda.'
+    },
+    {
+      id: 'olio-evo',
+      name: 'Olio Extravergine d’Oliva di Ardea (0,75 L)',
+      price: 14.00,
+      cat: 'export',
+      badge: '✈️ Spedizione Italia & Mondo',
+      desc: 'Estratto a freddo dagli ulivi aziendali, fruttato medio equilibrato.'
+    },
+    {
+      id: 'confettura',
+      name: 'Confettura Extra di Corbezzolo e Fichi (220g)',
+      price: 7.50,
+      cat: 'export',
+      badge: '✈️ Spedizione Italia & Mondo',
+      desc: 'Lavorata dal fresco nel nostro laboratorio 4×12 m senza conservanti.'
+    },
+    {
+      id: 'lavanda-box',
+      name: 'Sacchetto Profumabiancheria & Tisana Lavanda',
+      price: 8.00,
+      cat: 'export',
+      badge: '✈️ Spedizione Italia & Mondo',
+      desc: 'Fiori di lavanda essiccati naturalmente in azienda.'
+    },
+    {
+      id: 'uova-fresche',
+      name: 'Confezione 6 Uova Fresche all’Aperto',
+      price: 3.50,
+      cat: 'local',
+      badge: '🏡 Solo Zona Ardea/Pomezia/Roma Sud',
+      desc: 'Da galline ovaiole e anatre mute allevate all’aperto nei nostri recinti.'
+    },
+    {
+      id: 'coniglio-intero',
+      name: 'Coniglio Ruspante Pulito (~1,5 kg)',
+      price: 18.50,
+      cat: 'local',
+      badge: '🏡 Solo Zona Ardea/Pomezia/Roma Sud',
+      desc: 'Allevato con fieno e granaglie naturali, lavorato nel reparto carni aziendale.'
+    }
+  ];
+
+  // Inizializza Griglia 25 Orti
+  function renderOrti() {
+    const grid = document.getElementById('orti-grid');
+    grid.innerHTML = '';
+    for (let i = 1; i <= 25; i++) {
+      const isTaken = takenOrti.includes(i);
+      const isSelected = selectedOrto === i;
+      const div = document.createElement('div');
+      div.className = 'orto-box ' + (isTaken ? 'taken' : (isSelected ? 'selected' : 'free'));
+      const numStr = i < 10 ? '0' + i : i;
+      div.innerHTML = `<span class="orto-num">#${numStr}</span><span class="orto-status">${isTaken ? 'Adottato' : (isSelected ? 'Scelto' : 'Libero')}</span>`;
+      if (!isTaken) {
+        div.onclick = () => chooseOrto(i);
+      }
+      grid.appendChild(div);
+    }
+  }
+
+  function chooseOrto(num) {
+    selectedOrto = num;
+    renderOrti();
+    const numStr = num < 10 ? '0' + num : num;
+    document.getElementById('selected-orto-title').innerText = `Configura Cassone #${numStr}`;
+    const panel = document.getElementById('orto-config');
+    panel.style.display = 'block';
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function selectPlan(type, price) {
+    document.getElementById('plan-mensile').classList.toggle('active', type === 'mensile');
+    document.getElementById('plan-trimestrale').classList.toggle('active', type === 'trimestrale');
+    selectedPlan = {
+      type,
+      price,
+      label: type === 'mensile' ? 'Piano Mensile (85€/mese)' : 'Piano Trimestrale (230€/3 mesi)'
+    };
+  }
+
+  function addOrtoToCart() {
+    if (!selectedOrto) return;
+    const checked = Array.from(document.querySelectorAll('#veg-grid input:checked')).map(el => el.value);
+    const numStr = selectedOrto < 10 ? '0' + selectedOrto : selectedOrto;
+    cart.push({
+      id: 'orto-' + selectedOrto + '-' + Date.now(),
+      sku: selectedPlan.type === 'mensile' ? 'orto-mensile' : 'orto-trimestrale',
+      name: `Adozione Orto #${numStr} (${selectedPlan.label})`,
+      detail: checked.length ? 'Colture: ' + checked.join(', ') : 'Colture miste di stagione',
+      price: selectedPlan.price
+    });
+    updateCartUI();
+    showToast(`Orto #${numStr} aggiunto al carrello!`);
+  }
+
+  // Render Prodotti Shop
+  function renderProducts(filter = 'all') {
+    const grid = document.getElementById('product-grid');
+    grid.innerHTML = '';
+    const filtered = filter === 'all' ? products : products.filter(p => p.cat === filter);
+    filtered.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <div>
+          <span class="prod-badge ${p.cat === 'export' ? 'badge-ship' : 'badge-local'}">${p.badge}</span>
+          <div class="prod-title">${p.name}</div>
+          <div class="prod-desc">${p.desc}</div>
+        </div>
+        <div class="prod-footer">
+          <span class="prod-price">${p.price.toFixed(2).replace('.', ',')} €</span>
+          <button class="btn-wood" onclick="addProductToCart('${p.id}')">+ Aggiungi</button>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function filterProducts(cat, btn) {
+    document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts(cat);
+  }
+
+  function addProductToCart(id) {
+    const prod = products.find(p => p.id === id);
+    if (!prod) return;
+    cart.push({
+      id: prod.id + '-' + Date.now(),
+      sku: prod.id,
+      name: prod.name,
+      detail: prod.badge,
+      price: prod.price
+    });
+    updateCartUI();
+    showToast('Prodotto aggiunto al carrello!');
+  }
+
+  // Carrello
+  function updateCartUI() {
+    localStorage.setItem('fattoria-cart', JSON.stringify(cart));
+    document.getElementById('cart-count').innerText = cart.length;
+    const container = document.getElementById('cart-items');
+    if (cart.length === 0) {
+      container.innerHTML = '<p style="color:var(--text-muted);font-size:0.88rem;text-align:center;padding:16px 0;">Il carrello è ancora vuoto. Scegli un orto da adottare o un prodotto dalla bottega!</p>';
+      document.getElementById('cart-total').innerText = '0,00 €';
+      return;
+    }
+    let total = 0;
+    container.innerHTML = '';
+    cart.forEach((item, index) => {
+      total += item.price;
+      const div = document.createElement('div');
+      div.className = 'cart-item';
+      div.innerHTML = `
+        <div>
+          <div style="font-weight:700;">${item.name}</div>
+          <div style="font-size:0.74rem;color:var(--text-muted);">${item.detail}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <strong>${item.price.toFixed(2).replace('.', ',')} €</strong>
+          <button class="remove-btn" onclick="removeCartItem(${index})">✕</button>
+        </div>
+      `;
+      container.appendChild(div);
+    });
+    document.getElementById('cart-total').innerText = total.toFixed(2).replace('.', ',') + ' €';
+  }
+
+  function removeCartItem(index) {
+    cart.splice(index, 1);
+    updateCartUI();
+  }
+
+  function openCart() {
+    updateCartUI();
+    document.getElementById('cart-modal').classList.add('open');
+  }
+
+  function closeCart() {
+    document.getElementById('cart-modal').classList.remove('open');
+  }
+
+  async function checkoutOrder() {
+    if (!cart.length) return;
+    const name = document.getElementById('cust-name').value.trim();
+    const email = document.getElementById('cust-email').value.trim();
+    const cap = document.getElementById('cust-cap').value.trim();
+    const terms = document.getElementById('cust-terms').checked;
+    const error = document.getElementById('checkout-error');
+    const button = document.getElementById('checkout-btn');
+    error.textContent = '';
+    if (!name || !email || !/^[0-9]{5}$/.test(cap) || !terms) {
+      error.textContent = 'Completa i dati richiesti e accetta le condizioni per proseguire.';
+      return;
+    }
+    button.disabled = true; button.textContent = 'Preparazione pagamento…';
+    try {
+      const response = await fetch('/api/checkout', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({customer:{name,email,cap}, items:cart.map(i=>({sku:i.sku, orto:i.sku.startsWith('orto-') ? i.name : undefined, detail:i.detail || ''}))})
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Impossibile avviare il pagamento.');
+      if (!data.url) throw new Error('URL di pagamento non ricevuto.');
+      window.location.assign(data.url);
+    } catch (e) {
+      error.textContent = e.message || 'Errore temporaneo. Riprova.';
+      button.disabled = false; button.textContent = 'Procedi al pagamento sicuro';
+    }
+  }
+
+  // Webcam
+  function unlockCam() {
+    const code = document.getElementById('cam-code').value.trim().toUpperCase();
+    alert('Accesso webcam non ancora configurato. Contatta la fattoria per l’attivazione del servizio.');
+  }
+
+  function switchCam(num, range, btn) {
+    document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('cam-title').innerText = `CAM ${num} • Cassoni ${range}`;
+    document.getElementById('cam-desc').innerText = `Inquadratura Live: Blocco Cassoni ${range}`;
+  }
+
+  // Didattica
+  function submitDidattica(e) {
+    e.preventDefault();
+    const nome = document.getElementById('did-nome').value;
+    const lab = document.getElementById('did-lab').value;
+    const data = document.getElementById('did-data').value;
+    alert(`Grazie ${nome}!
+Richiesta inviata per "${lab}" in data ${data}.
+Ti ricontatteremo su WhatsApp per confermare l'orario.`);
+    e.target.reset();
+  }
+
+  // Navigazione Tab
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('tab-' + tabId).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.innerText = msg;
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 2400);
+  }
+
+  // Avvio
+  renderOrti();
+  renderProducts();
+  updateCartUI();
+  const params = new URLSearchParams(location.search);
+  if (params.get('checkout') === 'success') { alert('Pagamento ricevuto. Riceverai una conferma via email dopo la verifica dell’ordine.'); localStorage.removeItem('fattoria-cart'); cart=[]; updateCartUI(); history.replaceState({}, '', location.pathname); }
+  if (params.get('checkout') === 'cancel') { showToast('Pagamento annullato: il carrello è rimasto salvato.'); history.replaceState({}, '', location.pathname); }
+</script>
+</body>
+</html>
