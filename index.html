@@ -878,6 +878,8 @@
       <div class="form-group"><label for="cust-cap">CAP di consegna</label><input type="text" id="cust-cap" class="input-field" inputmode="numeric" autocomplete="postal-code" required pattern="[0-9]{5}" maxlength="5" placeholder="00040"></div>
       <label style="display:flex;gap:8px;align-items:flex-start;font-size:.78rem;margin:10px 0"><input type="checkbox" id="cust-terms" required> Dichiaro di aver letto le condizioni di vendita e l’informativa privacy (da pubblicare e completare prima del lancio).</label>
       <button class="btn-primary" id="checkout-btn" onclick="checkoutOrder()">Procedi al pagamento sicuro</button>
+      <button type="button" onclick="orderViaWhatsApp()" style="width:100%;margin-top:10px;padding:13px;border:none;border-radius:10px;background:#25D366;color:#fff;font-weight:700;font-size:0.95rem;cursor:pointer;">💬 Prenota senza impegno su WhatsApp</button>
+
       <p style="font-size:0.74rem;color:var(--text-muted);text-align:center;margin-top:8px">Il pagamento viene gestito da Stripe. L’ordine è confermato solo dopo la verifica del pagamento.</p>
       <p id="checkout-error" role="alert" style="color:#a32d20;font-size:.82rem;margin-top:8px"></p>
     </div>
@@ -1177,6 +1179,34 @@ Ti ricontatteremo su WhatsApp per confermare l'orario.`);
   const params = new URLSearchParams(location.search);
   if (params.get('checkout') === 'success') { alert('Pagamento ricevuto. Riceverai una conferma via email dopo la verifica dell’ordine.'); localStorage.removeItem('fattoria-cart'); cart=[]; updateCartUI(); history.replaceState({}, '', location.pathname); }
   if (params.get('checkout') === 'cancel') { showToast('Pagamento annullato: il carrello è rimasto salvato.'); history.replaceState({}, '', location.pathname); }
+  function orderViaWhatsApp() {
+  const telefonoAzienda = "393471264163"; // <-- METTI QUI IL TUO NUMERO CON 39 DAVANTI
+  const nome = document.getElementById("cust-name").value.trim() || "Cliente";
+  const cap = document.getElementById("cust-cap").value.trim() || "Non indicato";
+
+  if (!cart || cart.length === 0) {
+    alert("Aggiungi prima un orto o un prodotto al carrello!");
+    return;
+  }
+
+  let totale = 0;
+  let elenco = "";
+  cart.forEach(item => {
+    const sub = item.price * (item.qty || 1);
+    totale += sub;
+    elenco += `- ${item.name} (x${item.qty || 1}): ${sub.toFixed(2)} €\n`;
+  });
+
+  const testo = `Ciao Fattoria di Ardea! Vorrei fare questa prenotazione per la partenza di primavera:\n\n` +
+                `*Nome:* ${nome}\n` +
+                `*CAP consegna:* ${cap}\n\n` +
+                `*Riepilogo:*\n${elenco}\n` +
+                `*Totale indicativo:* ${totale.toFixed(2)} €`;
+
+  const url = `https://wa.me/{telefonoAzienda}?text=${encodeURIComponent(testo)}`;
+  window.open(url, "_blank");
+}
+
 </script>
 </body>
 </html>
