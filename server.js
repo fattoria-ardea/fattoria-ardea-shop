@@ -7,11 +7,10 @@ app.use(express.static(__dirname));
 
 let ultimoAnnaffiamento = 0;
 
-// Endpoint per comandare il relè Wi-Fi Shelly dell'irrigazione Orto N. 01
 app.post('/api/annaffia-orto', async (req, res) => {
   const { ortoId, nomeTarghetta } = req.body || {};
   const ora = Date.now();
-  const cooldownMs = 60 * 1000; // Sicurezza: massimo 1 attivazione al minuto
+  const cooldownMs = 60 * 1000;
 
   if (ora - ultimoAnnaffiamento < cooldownMs) {
     const secRimasti = Math.ceil((cooldownMs - (ora - ultimoAnnaffiamento)) / 1000);
@@ -22,7 +21,7 @@ app.post('/api/annaffia-orto', async (req, res) => {
   }
 
   ultimoAnnaffiamento = ora;
-  const shellyWebhookUrl = process.env.SHELLY_WEBHOOK_URL; // Impostabile su Render
+  const shellyWebhookUrl = process.env.SHELLY_WEBHOOK_URL;
 
   try {
     if (shellyWebhookUrl) {
@@ -37,8 +36,11 @@ app.post('/api/annaffia-orto', async (req, res) => {
   }
 });
 
-// Supporto navigazione diretta /adotta-e-gioca e /cippato-e-verde
-app.get(['/adotta-e-gioca', '/cippato-e-verde'], (req, res) => {
+app.get('/adotta-e-gioca', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
+
+app.get('/cippato-e-verde', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
