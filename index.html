@@ -186,6 +186,8 @@
         <div>
           <p style="margin-top:0;font-size:0.92rem;"><strong>🥕 Punti Fattoria:</strong> <span id="punti-val">120</span> pt | <strong>🥚 Ultimo Uovo:</strong> Oggi 09:15</p>
           <p style="font-size:0.9rem;">Aziona per 30 secondi l'elettrovalvola Wi-Fi Shelly dell'Orto #01 direttamente dal sito:</p>
+          <input type="text" id="codice-orto" class="input-field" placeholder="🔒 Inserisci Codice Abbonato / Pass Live">
+
           <button class="btn-action" id="btn-annaffia" onclick="annaffiaOrtoLive()">💧 Annaffia il Mio Orto Ora (Live)</button>
           <div id="stato-irrigazione" style="margin-top:8px;font-weight:bold;font-size:0.88rem;color:var(--verde);"></div>
         </div>
@@ -220,6 +222,11 @@
           <p style="font-size:0.9rem;" data-it="Premi il pulsante qui sotto per erogare una razione di granaglie bio in diretta e guadagnare +10 Punti Fattoria:" data-en="Tap below to dispense an organic grain portion live and earn +10 Farm Points:">
             Premi il pulsante qui sotto per erogare una razione di granaglie bio in diretta e guadagnare +10 Punti Fattoria:
           </p>
+          <input type="text" id="codice-cibo" class="input-field" placeholder="🔒 Inserisci Codice Abbonato / Pass Live">
+<button class="btn-action terra" style="margin-bottom:8px;" onclick="prenotaWhatsAppDiretto('Vorrei acquistare un Pass Live (2,00 €) per dar da mangiare alle galline in diretta!')">
+  🎟️ Non hai il codice? Richiedi Pass Live (2,00 €)
+</button>
+
           <button class="btn-action" id="btn-cibo-galline" onclick="daiCiboLive()" data-it="🌾 Dai il Cibo alle Galline Ora (Live)" data-en="🌾 Feed the Hens Now (Live)">
             🌾 Dai il Cibo alle Galline Ora (Live)
           </button>
@@ -228,21 +235,7 @@
       </div>
     </div>
 
-      <h3 style="margin-top:0;color:var(--verde);">📡 Diretta Webcam Pollaio &amp; Distributore Mangime Live</h3>
-      <div class="live-grid">
-        <div class="cam-box">
-          <span class="live-badge">● LIVE POLLAIO CAM — ARDEA (RM)</span>
-          <p style="margin:4px 0;">Telecamera Galline Felici &amp; Coniglietti</p>
-          <small style="color:#ccc;">Flusso pronto per Tapo C320WS / C500</small>
-        </div>
-        <div>
-          <p style="margin-top:0;font-size:0.92rem;"><strong>🌾 Scorta Mangime:</strong> Pronto | <strong>🥚 Uova Oggi:</strong> 6 raccolte</p>
-          <p style="font-size:0.9rem;">Premi il pulsante qui sotto per erogare una razione di granaglie bio in diretta e guadagnare +10 Punti Fattoria:</p>
-          <button class="btn-action" id="btn-cibo-galline" onclick="daiCiboLive()">🌾 Dai il Cibo alle Galline Ora (Live)</button>
-          <div id="stato-cibo" style="margin-top:8px;font-weight:bold;font-size:0.88rem;color:var(--verde);"></div>
-        </div>
-      </div>
-    </div>
+     
 
     <div class="cards-grid">
       <div class="card">
@@ -554,50 +547,69 @@
     window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`, '_blank');
   }
 
-  async function annaffiaOrtoLive() {
+    async function annaffiaOrtoLive() {
+    const isEn = document.getElementById('btn-en').classList.contains('active');
+    const codice = document.getElementById('codice-orto').value.trim();
     const btn = document.getElementById('btn-annaffia');
     const stato = document.getElementById('stato-irrigazione');
+    if (!codice) {
+      stato.style.color = '#B85D3B';
+      stato.textContent = isEn
+        ? '🔒 Please enter your Subscriber Code or Live Pass first!'
+        : '🔒 Inserisci prima il tuo Codice Abbonato o Pass Live!';
+      return;
+    }
     btn.disabled = true;
-    stato.textContent = 'Invio comando al relè Shelly in corso...';
+    stato.textContent = isEn ? 'Checking code...' : 'Verifica codice in corso...';
     try {
       const res = await fetch('/api/annaffia-orto', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ortoId: 'Orto #01' })
+        body: JSON.stringify({ ortoId: 'Orto #01', codice })
       });
       const data = await res.json();
+      stato.style.color = data.ok ? '#2D5A27' : '#B85D3B';
       stato.textContent = data.message;
       if (data.ok) {
         const p = document.getElementById('punti-val');
-        p.textContent = parseInt(p.textContent, 10) + 10;
+        if (p) p.textContent = parseInt(p.textContent, 10) + 10;
       }
     } catch (e) {
-      stato.textContent = 'Errore di connessione.';
+      stato.textContent = isEn ? 'Connection error.' : 'Errore di connessione.';
     }
     setTimeout(() => { btn.disabled = false; }, 3000);
   }
-     let ultimoCibo = 0;
-  function daiCiboLive() {
+
+  async function daiCiboLive() {
     const isEn = document.getElementById('btn-en').classList.contains('active');
+    const codice = document.getElementById('codice-cibo').value.trim();
     const btn = document.getElementById('btn-cibo-galline');
     const stato = document.getElementById('stato-cibo');
-    const ora = Date.now();
-    if (ora - ultimoCibo < 60000) {
-      const sec = Math.ceil((60000 - (ora - ultimoCibo)) / 1000);
+    if (!codice) {
       stato.style.color = '#B85D3B';
       stato.textContent = isEn
-        ? `Portion just dispensed! Please wait ${sec} seconds to avoid overfeeding.`
-        : `Razione appena erogata! Attendi ${sec} secondi per non sovralimentare le galline.`;
+        ? '🔒 Please enter your Subscriber Code or buy a Live Pass first!'
+        : '🔒 Inserisci prima il tuo Codice Abbonato o acquista il Pass Live!';
       return;
     }
-    ultimoCibo = ora;
     btn.disabled = true;
-    stato.style.color = '#2D5A27';
-    stato.textContent = isEn
-      ? '🌾 Command sent! Organic grain portion dispensed in the coop (+10 Farm Points)!'
-      : '🌾 Comando inviato! Razione di granaglie bio erogata nel pollaio (+10 Punti Fattoria)!';
-    const p = document.getElementById('punti-val');
-    if (p) p.textContent = parseInt(p.textContent, 10) + 10;
+    stato.textContent = isEn ? 'Checking code...' : 'Verifica codice in corso...';
+    try {
+      const res = await fetch('/api/dai-cibo', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ codice })
+      });
+      const data = await res.json();
+      stato.style.color = data.ok ? '#2D5A27' : '#B85D3B';
+      stato.textContent = data.message;
+      if (data.ok) {
+        const p = document.getElementById('punti-val');
+        if (p) p.textContent = parseInt(p.textContent, 10) + 10;
+      }
+    } catch (e) {
+      stato.textContent = isEn ? 'Connection error.' : 'Errore di connessione.';
+    }
     setTimeout(() => { btn.disabled = false; }, 3000);
   }
 
