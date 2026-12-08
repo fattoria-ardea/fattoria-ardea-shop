@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#2D5A27">
-<title>La Fattoria di Ardea — Adotta & Gioca | Cippato & Verde</title>
+<title>La Fattoria di Ardea — Orti Live, Adozioni, Bottega & Fattoria Didattica</title>
 <style>
   :root {
     --verde: #2D5A27;
@@ -18,124 +18,131 @@
   body { margin: 0; background: var(--crema); color: var(--testo); line-height: 1.5; }
 
   header {
-    background: var(--verde); color: #fff; padding: 14px 20px;
+    background: var(--verde); color: #fff; padding: 12px 18px;
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-    position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.18);
   }
-  .logo-area { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.25rem; cursor: pointer; }
-  .lang-switch { display: flex; gap: 6px; }
+  .logo-area { font-weight: 800; font-size: 1.2rem; cursor: pointer; }
+  .header-right { display: flex; gap: 8px; align-items: center; }
   .lang-btn {
     background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.4);
-    padding: 5px 11px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.85rem;
+    padding: 5px 10px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.85rem;
   }
   .lang-btn.active { background: var(--ocra); color: #111; border-color: var(--ocra); }
-
-  .hero {
-    max-width: 1100px; margin: 20px auto; padding: 0 16px;
+  .cart-btn {
+    background: var(--terracotta); color: #fff; border: none; padding: 7px 13px;
+    border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.9rem;
   }
+
+  .hero { max-width: 1120px; margin: 18px auto; padding: 0 14px; }
   .hero-card {
     background: #fff; border-radius: 16px; overflow: hidden;
     box-shadow: 0 6px 24px rgba(45,90,39,0.12); border: 2px solid var(--ocra);
   }
-  .hero-img {
-    width: 100%; max-height: 400px; object-fit: cover; display: block;
-  }
-  .hero-body { padding: 22px; text-align: center; }
-  .hero-body h1 { color: var(--verde); margin: 0 0 10px 0; font-size: 1.7rem; }
-  .hero-body p { max-width: 780px; margin: 0 auto 20px auto; font-size: 1.02rem; color: #3a4238; }
+  .hero-img { width: 100%; max-height: 380px; object-fit: cover; display: block; }
+  .hero-body { padding: 18px; text-align: center; }
+  .hero-body h1 { color: var(--verde); margin: 0 0 8px 0; font-size: 1.6rem; }
+  .hero-body p { max-width: 800px; margin: 0 auto 16px auto; font-size: 0.98rem; color: #3a4238; }
 
-  .main-cta-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;
-    max-width: 820px; margin: 0 auto;
+  .nav-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;
   }
-  .cta-big {
-    padding: 16px 20px; border-radius: 12px; border: none; font-size: 1.05rem; font-weight: 800;
-    cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px;
-    transition: transform 0.15s; text-align: center;
+  .nav-pill {
+    padding: 13px 12px; border-radius: 10px; border: 2px solid var(--verde);
+    background: var(--crema); color: var(--verde); font-weight: 800; font-size: 0.95rem;
+    cursor: pointer; text-align: center; transition: 0.15s;
   }
-  .cta-big:hover { transform: translateY(-2px); }
-  .cta-adotta { background: var(--verde); color: #fff; }
-  .cta-cippato { background: var(--terracotta); color: #fff; }
-  .cta-big span { font-size: 0.82rem; font-weight: normal; opacity: 0.92; }
+  .nav-pill.active, .nav-pill:hover { background: var(--verde); color: #fff; }
+  .nav-pill.terra { border-color: var(--terracotta); color: var(--terracotta); }
+  .nav-pill.terra.active, .nav-pill.terra:hover { background: var(--terracotta); color: #fff; }
 
-  .container { max-width: 1100px; margin: 0 auto 40px auto; padding: 0 16px; }
-  .section-box { display: none; animation: fadeIn 0.25s ease; }
+  .container { max-width: 1120px; margin: 0 auto 40px auto; padding: 0 14px; }
+  .section-box { display: none; }
   .section-box.active { display: block; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
   .sec-header {
-    background: var(--verde); color: #fff; padding: 18px 20px; border-radius: 12px; margin-bottom: 18px;
+    background: var(--verde); color: #fff; padding: 15px 18px; border-radius: 12px; margin-bottom: 16px;
     border-left: 6px solid var(--ocra);
   }
   .sec-header.terra { background: var(--terracotta); }
-  .sec-header h2 { margin: 0 0 6px 0; font-size: 1.4rem; }
-  .sec-header p { margin: 0; font-size: 0.95rem; opacity: 0.95; }
+  .sec-header h2 { margin: 0 0 4px 0; font-size: 1.32rem; }
+  .sec-header p { margin: 0; font-size: 0.92rem; opacity: 0.95; }
+
+  /* 25 ORTI GRID */
+  .orti-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)); gap: 10px; margin-bottom: 18px;
+  }
+  .orto-slot {
+    background: #fff; border: 2px solid var(--verde); border-radius: 10px; padding: 10px 6px;
+    text-align: center; cursor: pointer; font-weight: bold;
+  }
+  .orto-slot.selected { background: var(--ocra); border-color: #9a7029; color: #111; }
+  .orto-slot small { display: block; font-size: 0.75rem; color: var(--verde); margin-top: 3px; }
+  .orto-slot.selected small { color: #111; }
+
+  .veg-box {
+    background: #fff; border: 1.5px solid var(--ocra); border-radius: 12px; padding: 16px; margin-bottom: 18px;
+  }
+  .veg-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px 0; }
+  .veg-chip {
+    background: var(--crema); border: 1.5px solid var(--verde); padding: 6px 11px;
+    border-radius: 20px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+  }
 
   .cards-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 16px; margin-bottom: 24px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 15px; margin-bottom: 20px;
   }
   .card {
-    background: #fff; border-radius: 12px; padding: 16px; border: 1.5px solid #e2dcd0;
+    background: #fff; border-radius: 12px; padding: 15px; border: 1.5px solid #e2dcd0;
     box-shadow: 0 3px 10px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between;
   }
-  .card h3 { color: var(--verde); margin: 0 0 6px 0; font-size: 1.12rem; }
+  .card h3 { color: var(--verde); margin: 0 0 6px 0; font-size: 1.08rem; }
   .price-tag {
     display: inline-block; background: var(--ocra); color: #111; font-weight: 800;
-    padding: 3px 9px; border-radius: 6px; font-size: 0.88rem; margin-bottom: 8px;
+    padding: 3px 9px; border-radius: 6px; font-size: 0.9rem; margin-bottom: 8px;
   }
   .input-field {
     width: 100%; padding: 9px 11px; border: 1.5px solid #ccc; border-radius: 8px;
-    margin: 6px 0 10px 0; font-size: 0.95rem;
+    margin: 5px 0 10px 0; font-size: 0.94rem;
   }
   .btn-action {
-    width: 100%; padding: 11px; border: none; border-radius: 8px; font-weight: bold;
-    cursor: pointer; font-size: 0.95rem; background: var(--verde); color: #fff;
+    width: 100%; padding: 10px; border: none; border-radius: 8px; font-weight: bold;
+    cursor: pointer; font-size: 0.94rem; background: var(--verde); color: #fff;
   }
   .btn-action.terra { background: var(--terracotta); }
-  .btn-action.ocra { background: var(--ocra); color: #111; }
 
   .live-panel {
-    background: #fff; border: 2px solid var(--verde); border-radius: 14px; padding: 18px; margin-bottom: 22px;
+    background: #fff; border: 2px solid var(--verde); border-radius: 12px; padding: 16px; margin-bottom: 18px;
   }
-  .live-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; align-items: center; }
-  .cam-placeholder {
-    background: #141c13; color: #fff; border-radius: 10px; padding: 24px; text-align: center;
-    min-height: 210px; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  .live-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: center; }
+  .cam-box {
+    background: #141c13; color: #fff; border-radius: 10px; padding: 20px; text-align: center;
+    min-height: 180px; display: flex; flex-direction: column; justify-content: center; align-items: center;
     border: 2px solid var(--ocra);
   }
-  .live-badge {
-    background: #dc2626; color: #fff; padding: 3px 9px; border-radius: 20px; font-size: 0.78rem;
-    font-weight: bold; margin-bottom: 10px; display: inline-block;
-  }
-  .stats-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
-  .stat-pill {
-    background: var(--crema); border: 1.5px solid var(--ocra); padding: 8px 12px;
-    border-radius: 8px; font-weight: bold; font-size: 0.9rem; flex: 1; min-width: 130px;
-  }
+  .live-badge { background: #dc2626; color: #fff; padding: 3px 9px; border-radius: 20px; font-size: 0.76rem; font-weight: bold; margin-bottom: 8px; }
 
-  .tabs-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-  .tab-btn {
-    padding: 10px 14px; border-radius: 8px; border: 1.5px solid var(--terracotta);
-    background: #fff; color: var(--terracotta); font-weight: bold; cursor: pointer; flex: 1; min-width: 160px;
+  /* MODALE CARRELLO */
+  .modal-bg {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 200;
+    justify-content: center; align-items: center; padding: 14px;
   }
-  .tab-btn.active { background: var(--terracotta); color: #fff; }
-  .tab-pane { display: none; background: #fff; padding: 18px; border-radius: 12px; border: 1.5px solid #e2dcd0; }
-  .tab-pane.active { display: block; }
-
-  footer {
-    background: var(--verde-scuro); color: #e6ece5; text-align: center; padding: 18px; font-size: 0.88rem;
+  .modal-bg.open { display: flex; }
+  .modal-box {
+    background: #fff; border-radius: 14px; max-width: 480px; width: 100%; padding: 20px;
+    border: 2px solid var(--verde); max-height: 88vh; overflow-y: auto;
   }
+  footer { background: var(--verde-scuro); color: #e6ece5; text-align: center; padding: 18px; font-size: 0.88rem; }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo-area" onclick="mostraSezione('adotta')">
-    🌿 <span data-it="LA FATTORIA DI ARDEA" data-en="THE FARM OF ARDEA">LA FATTORIA DI ARDEA</span>
-  </div>
-  <div class="lang-switch">
+  <div class="logo-area" onclick="apriSezione('orti')">🌿 LA FATTORIA DI ARDEA</div>
+  <div class="header-right">
     <button class="lang-btn active" id="btn-it" onclick="setLang('it')">🇮🇹 IT</button>
     <button class="lang-btn" id="btn-en" onclick="setLang('en')">🇬🇧 EN</button>
+    <button class="cart-btn" onclick="apriCarrello()">🛒 Carrello (<span id="cart-count">0</span>)</button>
   </div>
 </header>
 
@@ -143,172 +150,191 @@
   <div class="hero-card">
     <img src="/fattoria-hero.png" alt="La Fattoria di Ardea" class="hero-img" onerror="this.style.display='none'">
     <div class="hero-body">
-      <h1 data-it="Vivi la Tua Campagna Romana Dal Vivo, Ovunque Tu Sia" data-en="Experience Your Real Italian Countryside Live, Anywhere in the World">
+      <h1 data-it="Vivi la Tua Campagna Romana Dal Vivo, Ovunque Tu Sia" data-en="Experience Your Real Italian Countryside Live">
         Vivi la Tua Campagna Romana Dal Vivo, Ovunque Tu Sia
       </h1>
-      <p data-it="Adotta la tua gallina, il tuo orto rialzato o la tua arnia ad Ardea (Roma), guarda gli animali in diretta 24/7, attiva l'irrigazione con un clic oppure richiedi ritiro legna, cippato e rimessaggio camper/barche a Km 0."
-         data-en="Adopt your hen, raised organic garden, or beehive in Ardea (Rome, Italy), watch live 24/7, water your garden remotely with one tap, or book local woodchip, pruning, and camper/boat storage.">
-        Adotta la tua gallina, il tuo orto rialzato o la tua arnia ad Ardea (Roma), guarda gli animali in diretta 24/7, attiva l'irrigazione con un clic oppure richiedi ritiro legna, cippato e rimessaggio camper/barche a Km 0.
+      <p data-it="Affitta il tuo Orto Rialzato con irrigazione Live, adotta una gallina, acquista i prodotti della Bottega Agricola, prenota la Fattoria Didattica o richiedi cippato, legna e rimessaggio camper/barche ad Ardea (RM)."
+         data-en="Rent your Raised Organic Garden with Live watering, adopt a hen, shop our Farm Store, book Educational Farm visits, or request woodchip & camper storage in Ardea (Rome).">
+        Affitta il tuo Orto Rialzato con irrigazione Live, adotta una gallina, acquista i prodotti della Bottega Agricola, prenota la Fattoria Didattica o richiedi cippato, legna e rimessaggio camper/barche ad Ardea (RM).
       </p>
 
-      <div class="main-cta-grid">
-        <button class="cta-big cta-adotta" onclick="mostraSezione('adotta')">
-          🐔 <div data-it="Adotta & Gioca in Fattoria" data-en="Adopt & Play at the Farm">Adotta & Gioca in Fattoria</div>
-          <span data-it="Adozioni, Diretta Cam, Irrigazione Live & Box" data-en="Adoptions, Live Cam, Remote Watering & Farm Boxes">Adozioni, Diretta Cam, Irrigazione Live & Box</span>
-        </button>
-        <button class="cta-big cta-cippato" onclick="mostraSezione('cippato')">
-          🪵 <div data-it="Cippato, Legna & Rimessaggio" data-en="Woodchip, Firewood & Storage">Cippato, Legna & Rimessaggio</div>
-          <span data-it="Ritiro Tronchi, Preventivo Verde & Posti Camper/Barche" data-en="Free Log Pickup, Pruning Quote & Camper/Boat Parking">Ritiro Tronchi, Preventivo Verde & Posti Camper/Barche</span>
-        </button>
+      <div class="nav-grid">
+        <button class="nav-pill active" id="nav-orti" onclick="apriSezione('orti')">🌱 Affitta un Orto (25 Cassoni)</button>
+        <button class="nav-pill" id="nav-adotta" onclick="apriSezione('adotta')">🐔 Adotta & Gioca Live</button>
+        <button class="nav-pill" id="nav-bottega" onclick="apriSezione('bottega')">🧺 Bottega & Prezzi</button>
+        <button class="nav-pill" id="nav-didattica" onclick="apriSezione('didattica')">🚜 Fattoria Didattica</button>
+        <button class="nav-pill terra" id="nav-cippato" onclick="apriSezione('cippato')">🪵 Cippato, Legna & Rimessaggio</button>
       </div>
     </div>
   </div>
 </div>
 <div class="container">
-  <!-- SEZIONE 1: ADOTTA & GIOCA -->
-  <div id="sec-adotta" class="section-box active">
+  <!-- SEZIONE 1: AFFITTA UN ORTO (25 CASSONI + LIVE) -->
+  <div id="sec-orti" class="section-box active">
     <div class="sec-header">
-      <h2 data-it="🐔 Adotta & Gioca in Fattoria — La Tua Campagna Romana Dal Vivo" data-en="🐔 Adopt & Play at the Farm — Your Italian Countryside Live">
-        🐔 Adotta & Gioca in Fattoria — La Tua Campagna Romana Dal Vivo
-      </h2>
-      <p data-it="Personalizza la targhetta in legno, interagisci dal vivo con il tuo orto e ricevi ogni 3 mesi le Box Artigianali."
-         data-en="Customize your engraved wooden plaque, interact live with your garden, and receive seasonal Italian farm boxes.">
-        Personalizza la targhetta in legno, interagisci dal vivo con il tuo orto e ricevi ogni 3 mesi le Box Artigianali.
-      </p>
+      <h2>🌱 Affitta il Tuo Orto Rialzato (25 Cassoni Numerati) — 25,00 € / mese</h2>
+      <p>Scegli il tuo cassone libero, seleziona gli ortaggi invernali o primaverili, guarda crescere il raccolto dalla webcam e ricevilo a casa o ritiralo in fattoria.</p>
+    </div>
+
+    <div class="orti-grid" id="orti-grid"></div>
+
+    <div class="veg-box">
+      <h3 style="margin-top:0;color:var(--verde);">🥬 Scegli fino a 6 ortaggi per il tuo cassone (<span id="orto-scelto-label">Orto #01</span>)</h3>
+      <div class="veg-chips">
+        <label class="veg-chip"><input type="checkbox" value="Insalata misticanza e lattuga" checked> 🥬 Insalata</label>
+        <label class="veg-chip"><input type="checkbox" value="Broccoli romaneschi" checked> 🥦 Broccoli</label>
+        <label class="veg-chip"><input type="checkbox" value="Cipolle rosse e cipollotti" checked> 🧅 Cipolle</label>
+        <label class="veg-chip"><input type="checkbox" value="Finocchi dolci" checked> 🤍 Finocchi</label>
+        <label class="veg-chip"><input type="checkbox" value="Bietole da costa"> 🌿 Bietole</label>
+        <label class="veg-chip"><input type="checkbox" value="Spinaci freschi"> 🍃 Spinaci</label>
+        <label class="veg-chip"><input type="checkbox" value="Cavolo nero"> 🥬 Cavolo nero</label>
+        <label class="veg-chip"><input type="checkbox" value="Carote e ravanelli"> 🥕 Carote</label>
+        <label class="veg-chip"><input type="checkbox" value="Pomodori cuore di bue (Primavera)"> 🍅 Pomodori (Primavera)</label>
+        <label class="veg-chip"><input type="checkbox" value="Zucchine romanesche (Primavera)"> 🥒 Zucchine (Primavera)</label>
+        <label class="veg-chip"><input type="checkbox" value="Basilico fresco (Primavera)"> 🌱 Basilico (Primavera)</label>
+        <label class="veg-chip"><input type="checkbox" value="Fagioli e Fagiolini (Primavera)"> 🫛 Fagioli e Fagiolini (Primavera)</label>
+      </div>
+      <input type="text" id="nome-targhetta-orto" class="input-field" placeholder="Scrivi il nome da incidere sulla targhetta in legno (es. Orto Famiglia Rossi)">
+      <button class="btn-action" onclick="aggiungiOrtoAlCarrello()">➕ Aggiungi Orto Rialzato al Carrello (25,00 € / mese)</button>
     </div>
 
     <!-- DASHBOARD LIVE -->
     <div class="live-panel">
-      <h3 style="margin-top:0;color:var(--verde);" data-it="📡 La Mia Fattoria Live (Orto N. 01 & Pollaio)" data-en="📡 My Live Farm (Garden No. 01 & Coop)">
-        📡 La Mia Fattoria Live (Orto N. 01 & Pollaio)
-      </h3>
+      <h3 style="margin-top:0;color:var(--verde);">📡 Diretta Webcam & Irrigazione Live (Orto #01)</h3>
       <div class="live-grid">
-        <div class="cam-placeholder">
+        <div class="cam-box">
           <span class="live-badge">● LIVE TAPO CAM — ARDEA (RM)</span>
-          <p style="margin:6px 0;font-size:0.95rem;" data-it="Diretta Telecamera Orti Rialzati & Galline Felici" data-en="Live Stream: Raised Gardens & Happy Hens">
-            Diretta Telecamera Orti Rialzati & Galline Felici
-          </p>
-          <small style="color:#ccc;" data-it="Collegamento pronto per flusso RTSP / HLS Tapo C310 / C500" data-en="Ready for Tapo C310 / C500 RTSP / HLS stream">
-            Collegamento pronto per flusso RTSP / HLS Tapo C310 / C500
-          </small>
+          <p style="margin:4px 0;">Telecamera Orti Rialzati & Pollaio</p>
+          <small style="color:#ccc;">Flusso pronto per Tapo C320WS / C500</small>
         </div>
-
         <div>
-          <div class="stats-row">
-            <div class="stat-pill">🥕 <span data-it="Punti Fattoria:" data-en="Farm Points:">Punti Fattoria:</span> <span id="punti-val">120</span> pt</div>
-            <div class="stat-pill">🥚 <span data-it="Ultimo Uovo:" data-en="Last Egg:">Ultimo Uovo:</span> Oggi 09:15</div>
-          </div>
-          <p style="font-size:0.9rem;margin:8px 0;" data-it="Premi il pulsante qui sotto per attivare per 30 secondi l'elettrovalvola Wi-Fi Shelly dell'Orto N. 01 e guadagnare +10 Punti Carota:"
-             data-en="Tap below to trigger the Shelly Wi-Fi water valve on Garden No. 01 for 30 seconds and earn +10 Carrot Points:">
-            Premi il pulsante qui sotto per attivare per 30 secondi l'elettrovalvola Wi-Fi Shelly dell'Orto N. 01 e guadagnare +10 Punti Carota:
-          </p>
-          <button class="btn-action" id="btn-annaffia" onclick="annaffiaOrtoLive()">
-            💧 <span data-it="Annaffia il Mio Orto Ora (Live)" data-en="Water My Garden Now (Live)">Annaffia il Mio Orto Ora (Live)</span>
-          </button>
-          <div id="stato-irrigazione" style="margin-top:8px;font-size:0.88rem;font-weight:bold;color:var(--verde);"></div>
+          <p style="margin-top:0;font-size:0.92rem;"><strong>🥕 Punti Fattoria:</strong> <span id="punti-val">120</span> pt | <strong>🥚 Ultimo Uovo:</strong> Oggi 09:15</p>
+          <p style="font-size:0.9rem;">Aziona per 30 secondi l'elettrovalvola Wi-Fi Shelly dell'Orto #01 direttamente dal sito:</p>
+          <button class="btn-action" id="btn-annaffia" onclick="annaffiaOrtoLive()">💧 Annaffia il Mio Orto Ora (Live)</button>
+          <div id="stato-irrigazione" style="margin-top:8px;font-weight:bold;font-size:0.88rem;color:var(--verde);"></div>
         </div>
-      </div>
-    </div>
-
-    <!-- PACCHETTI ADOZIONE -->
-    <div class="cards-grid">
-      <div class="card">
-        <div>
-          <h3>🐔 <span data-it="Adotta una Gallina" data-en="Adopt a Happy Hen">Adotta una Gallina</span></h3>
-          <span class="price-tag">25 – 35 € / mese</span>
-          <p style="font-size:0.9rem;" data-it="Targhetta in legno sul pollaio, diretta cam 24/7, diario uova e Box trimestrale con uova fresche e pasta all'uovo."
-             data-en="Engraved wooden plaque, 24/7 coop cam, egg diary, and quarterly box with fresh eggs & artisanal pasta.">
-            Targhetta in legno sul pollaio, diretta cam 24/7, diario uova e Box trimestrale con uova fresche e pasta all'uovo.
-          </p>
-          <input type="text" id="tag-gallina" class="input-field" placeholder="Nome sulla targhetta (es. Cocca)">
-        </div>
-        <button class="btn-action" onclick="prenotaAdozione('Adotta una Gallina (25-35€/mese)', 'tag-gallina')">
-          <span data-it="Adotta & Personalizza" data-en="Adopt & Customize">Adotta & Personalizza</span>
-        </button>
-      </div>
-
-      <div class="card">
-        <div>
-          <h3>🥬 <span data-it="Orto Rialzato Bio" data-en="Raised Organic Garden">Orto Rialzato Bio</span></h3>
-          <span class="price-tag">25 € / mese</span>
-          <p style="font-size:0.9rem;" data-it="Cassone rialzato con irrigazione live dal sito (insalata, broccoli, cipolle, finocchi, pomodori) e Box di stagione."
-             data-en="Raised garden bed with live remote watering (lettuce, broccoli, onions, fennel, tomatoes) & seasonal box.">
-            Cassone rialzato con irrigazione live dal sito (insalata, broccoli, cipolle, finocchi, pomodori) e Box di stagione.
-          </p>
-          <input type="text" id="tag-orto" class="input-field" placeholder="Nome sull'orto (es. Orto Famiglia Rossi)">
-        </div>
-        <button class="btn-action" onclick="prenotaAdozione('Orto Rialzato Bio (25€/mese)', 'tag-orto')">
-          <span data-it="Adotta & Personalizza" data-en="Adopt & Customize">Adotta & Personalizza</span>
-        </button>
-      </div>
-
-      <div class="card">
-        <div>
-          <h3>🐇 <span data-it="Coniglietto Pet Therapy" data-en="Pet Therapy Bunny">Coniglietto Pet Therapy</span></h3>
-          <span class="price-tag">25 – 30 € / mese</span>
-          <p style="font-size:0.9rem;" data-it="Ideale per bambini: targhetta personalizzata, diretta video nel recinto e visite guidate in fattoria il weekend."
-             data-en="Perfect for kids: custom plaque, live enclosure video, and weekend guided farm visits.">
-            Ideale per bambini: targhetta personalizzata, diretta video nel recinto e visite guidate in fattoria il weekend.
-          </p>
-          <input type="text" id="tag-coniglio" class="input-field" placeholder="Nome coniglietto (es. Nuvola)">
-        </div>
-        <button class="btn-action" onclick="prenotaAdozione('Coniglietto Pet Therapy (25-30€/mese)', 'tag-coniglio')">
-          <span data-it="Adotta & Personalizza" data-en="Adopt & Customize">Adotta & Personalizza</span>
-        </button>
-      </div>
-
-      <div class="card">
-        <div>
-          <h3>🐝 <span data-it="Arnia di Eucalipto" data-en="Eucalyptus Beehive">Arnia di Eucalipto</span></h3>
-          <span class="price-tag">30 € / mese</span>
-          <p style="font-size:0.9rem;" data-it="Adotta una famiglia di api tra gli eucalipti di Ardea e ricevi vasetti di miele millefiori ed eucalipto numerati."
-             data-en="Adopt a bee family among Ardea's eucalyptus trees and receive numbered jars of raw Italian honey.">
-            Adotta una famiglia di api tra gli eucalipti di Ardea e ricevi vasetti di miele millefiori ed eucalipto numerati.
-          </p>
-          <input type="text" id="tag-arnia" class="input-field" placeholder="Nome sull'arnia (es. Arnia del Sole)">
-        </div>
-        <button class="btn-action" onclick="prenotaAdozione('Arnia di Eucalipto (30€/mese)', 'tag-arnia')">
-          <span data-it="Adotta & Personalizza" data-en="Adopt & Customize">Adotta & Personalizza</span>
-        </button>
       </div>
     </div>
   </div>
 
-  <!-- SEZIONE 2: CIPPATO & VERDE -->
-  <div id="sec-cippato" class="section-box">
-    <div class="sec-header terra">
-      <h2 data-it="🪵 Cippato, Legna & Servizi Verde a Km 0 — Ardea, Pomezia e Castelli Romani" data-en="🪵 Woodchip, Firewood & Green Services — Ardea & Rome South">
-        🪵 Cippato, Legna & Servizi Verde a Km 0 — Ardea, Pomezia e Castelli Romani
-      </h2>
-      <p data-it="Ritiro gratuito tronchi idonei, preventivi rapidi con foto per potature/terreni, cippato, tronchi funghi e rimessaggio camper/barche."
-         data-en="Free pickup of suitable logs, fast photo quotes for pruning/land clearing, woodchip, mushroom logs & camper/boat parking.">
-        Ritiro gratuito tronchi idonei, preventivi rapidi con foto per potature/terreni, cippato, tronchi funghi e rimessaggio camper/barche.
-      </p>
+  <!-- SEZIONE 2: ADOTTA & GIOCA LIVE -->
+  <div id="sec-adotta" class="section-box">
+    <div class="sec-header">
+      <h2>🐔 Adotta & Gioca in Fattoria — Targhetta in Legno, Webcam 24/7 & Box Trimestrale</h2>
+      <p>Scegli il tuo animale o la tua arnia ad Ardea (RM), personalizza la targhetta e ricevi ogni 3 mesi le Box Artigianali.</p>
     </div>
+    <div class="cards-grid">
+      <div class="card">
+        <div>
+          <h3>🐔 Adotta una Gallina Felice</h3>
+          <span class="price-tag">25,00 € / mese (o 70 € / trimestre)</span>
+          <p style="font-size:0.9rem;">Targhetta personalizzata sul pollaio, cam 24/7, diario uova e 12 uova fresche a settimana (o Box trimestrale con pasta all'uovo).</p>
+          <input type="text" id="tag-gallina" class="input-field" placeholder="Nome gallina (es. Cocca)">
+        </div>
+        <button class="btn-action" onclick="aggiungiAdozione('Adotta una Gallina', 25, 'tag-gallina')">➕ Aggiungi al Carrello (25,00 €)</button>
+      </div>
 
-    <div class="tabs-row">
-      <button class="tab-btn active" onclick="apriTabCippato(0, this)">🪵 Ritiro Gratuito Legna</button>
-      <button class="tab-btn" onclick="apriTabCippato(1, this)">✂️ Preventivo Potature/Terreni</button>
-      <button class="tab-btn" onclick="apriTabCippato(2, this)">🍄 Cippato & Tronchi Funghi</button>
-      <button class="tab-btn" onclick="apriTabCippato(3, this)">🚐 Rimessaggio Camper/Barche</button>
+      <div class="card">
+        <div>
+          <h3>🐇 Coniglietto Pet Therapy</h3>
+          <span class="price-tag">25,00 € / mese</span>
+          <p style="font-size:0.9rem;">Ideale per famiglie e bambini: targhetta in legno sul recinto, diretta video e visite guidate gratuite nel weekend.</p>
+          <input type="text" id="tag-coniglio" class="input-field" placeholder="Nome coniglietto (es. Nuvola)">
+        </div>
+        <button class="btn-action" onclick="aggiungiAdozione('Coniglietto Pet Therapy', 25, 'tag-coniglio')">➕ Aggiungi al Carrello (25,00 €)</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>🐝 Arnia di Eucalipto</h3>
+          <span class="price-tag">30,00 € / mese</span>
+          <p style="font-size:0.9rem;">Adotta una famiglia di api tra gli eucalipti di Ardea e ricevi vasetti numerati di miele millefiori ed eucalipto.</p>
+          <input type="text" id="tag-arnia" class="input-field" placeholder="Nome arnia (es. Arnia del Sole)">
+        </div>
+        <button class="btn-action" onclick="aggiungiAdozione('Arnia di Eucalipto', 30, 'tag-arnia')">➕ Aggiungi al Carrello (30,00 €)</button>
+      </div>
     </div>
+  </div>
 
-    <!-- TAB A -->
-    <div id="tab-0" class="tab-pane active">
-      <h3>🪵 Ritiro Gratuito Tronchi & Legna Idonea</h3>
-      <p>Hai tronchi tagliati di quercia, ulivo, eucalipto o alberi da frutto? Passiamo noi a ritirarli gratuitamente in zona Ardea, Pomezia e Castelli Romani.</p>
-      <input type="text" id="ritiro-zona" class="input-field" placeholder="Indirizzo / Zona (es. Ardea - Nuova Florida)">
-      <input type="text" id="ritiro-legno" class="input-field" placeholder="Tipo di legno e quantità stimata">
-      <label style="font-size:0.88rem;font-weight:bold;">Allega foto dei tronchi (facoltativo, potrai inviarle anche su WhatsApp):</label>
-      <input type="file" accept="image/*" multiple class="input-field">
-      <button class="btn-action terra" onclick="inviaWhatsAppCippato('Ritiro Gratuito Tronchi', 'ritiro-zona', 'ritiro-legno')">
-        📲 Invia Richiesta Ritiro su WhatsApp
-      </button>
+  <!-- SEZIONE 3: BOTTEGA AGRICOLA E PREZZI -->
+  <div id="sec-bottega" class="section-box">
+    <div class="sec-header">
+      <h2>🧺 Bottega Agricola a Km 0 — Prodotti Freschi & Confezioni Artigianali</h2>
+      <p>Consegna gratuita tra Ardea, Pomezia, Aprilia e Roma Sud, oppure ritiro al cancello in Via del Rio Torto.</p>
     </div>
+    <div class="cards-grid">
+      <div class="card">
+        <div>
+          <h3>🥬 Cassetta Orto Invernale (5 kg)</h3>
+          <span class="price-tag">16,00 €</span>
+          <p style="font-size:0.88rem;">Raccolto fresco di stagione: insalata, broccolo romanesco, cipolle, finocchi, bietola e spinaci.</p>
+        </div>
+        <button class="btn-action" onclick="aggiungiProdotto('Cassetta Orto Invernale (5 kg)', 16)">➕ Aggiungi (16,00 €)</button>
+      </div>
 
-    <!-- TAB B -->
-    <div id="tab-1" class="tab-pane">
-      <h3>✂️ Preventivo Rapido Potature & Pulizia Terreni (entro 2 ore)</h3>
-      <input type="text" id="prev-zona" class="input-field" placeholder="Comune e Via del terreno / giardino">
-      <input type="text" id="prev-dettagli" class="input-field" placeholder="Descrizione lavoro (es. potatura siepi/ulivi, sfalcio 1000 mq)">
-      <label style="font-size:0.88rem;font-weight:bold;">Seleziona foto o brevi video dell'area:</label>
+      <div class="card">
+        <div>
+          <h3>🌱 Cassetta Orto di Primavera (5 kg - Pre-ordine)</h3>
+          <span class="price-tag">16,00 €</span>
+          <p style="font-size:0.88rem;">Prenotazione raccolta primaverile: fagioli freschi, fagiolini, pomodori cuore di bue, zucchine e basilico.</p>
+        </div>
+        <button class="btn-action" onclick="aggiungiProdotto('Cassetta Orto Primavera (5 kg)', 16)">➕ Aggiungi (16,00 €)</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>🥚 Uova Fresche di Galline al Pascolo (12 pz)</h3>
+          <span class="price-tag">6,00 €</span>
+          <p style="font-size:0.88rem;">Uova deposte in giornata da galline allevate all'aperto ad Ardea con alimentazione naturale.</p>
+        </div>
+        <button class="btn-action" onclick="aggiungiProdotto('Uova Fresche al Pascolo (12 pz)', 6)">➕ Aggiungi (6,00 €)</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>🍯 Miele di Eucalipto & Millefiori (500 g)</h3>
+          <span class="price-tag">10,00 €</span>
+          <p style="font-size:0.88rem;">Miele grezzo non pastorizzato raccolto tra gli eucalipti della campagna romana di Ardea.</p>
+        </div>
+        <button class="btn-action" onclick="aggiungiProdotto('Miele Eucalipto/Millefiori (500 g)', 10)">➕ Aggiungi (10,00 €)</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>🌺 Zafferano Purissimo in Stimmi (0,5 g)</h3>
+          <span class="price-tag">14,00 €</span>
+          <p style="font-size:0.88rem;">Coltivato e raccolto a mano nei nostri terreni ad Ardea, essiccato a bassa temperatura.</p>
+        </div>
+        <button class="btn-action" onclick="aggiungiProdotto('Zafferano Purissimo in Stimmi (0,5 g)', 14)">➕ Aggiungi (14,00 €)</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>🎁 Box Degustazione "Sapori di Ardea"</h3>
+          <span class="price-tag">35,00 €</span>
+          <p style="font-size:0.88rem;">Confezione regalo con 6 uova fresche, miele 500 g, zafferano in stimmi, confettura artigianale e ortaggi.</p>
+        </div>
+        <button class="btn-action" onclick="aggiungiProdotto('Box Degustazione Sapori di Ardea', 35)">➕ Aggiungi (35,00 €)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEZIONE 4: FATTORIA DIDATTICA -->
+  <div id="sec-didattica" class="section-box">
+    <div class="sec-header">
+      <h2>🚜 Fattoria Didattica — Scuole, Famiglie & Weekend nella Natura</h2>
+      <p>Percorsi educativi tra orti rialzati, galline, coniglietti, api e trattori storici (Ford 4610) in Via del Rio Torto, Ardea.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <div>
+          <h3>👨‍👩‍👧‍👦 Ingresso Famiglia & Percorso Animali (Mezza Giornata)</h3>
+          <span class="price-tag">12,00 € / persona (Bimbi &lt; 3 anni gratis)</span>
+          <p style="font-size:0.88rem;">Visita guidata al pollaio, raccolta delle uova, carezze ai coniglietti, semina di una piantina da portare a casa e giro sul trattore d'epoca.</p>
+        </div>
+        <button class="btn-action" onclick="aggiungiProdotto('Ingresso Famiglia Fattoria Didattica', 12)">➕ Prenota Visita (12,00 €)</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>🏫 Visita Scolastica & Laboratorio "Dalla Terra alla Tavola"</h3>
