@@ -496,17 +496,17 @@
     let tot = 0;
     const righe = carrello.map(i => { tot += i.prezzo; return `• ${i.nome} (${i.prezzo.toFixed(2)} €)`; }).join('\n');
     const msg = `Ciao La Fattoria di Ardea! Vorrei prenotare:\n\n${righe}\n\nTotale stimato: ${tot.toFixed(2)} €\nNome: ${nome}\nConsegna/Ritiro: ${zona}`;
-    window.open(`https://wa.me{WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`, '_blank');
+    window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`, '_blank');
   }
 
   function prenotaWhatsAppDiretto(testo) {
-    window.open(`https://wa.me{WHATSAPP_NUM}?text=${encodeURIComponent('Ciao La Fattoria di Ardea! ' + testo)}`, '_blank');
+    window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent('Ciao La Fattoria di Ardea! ' + testo)}`, '_blank');
   }
 
   function prenotaWhatsAppCampo(servizio, inputId) {
     const dett = document.getElementById(inputId).value.trim() || 'Da definire';
     const msg = `Ciao La Fattoria di Ardea! Richiesta per *${servizio}*:\nDettagli: ${dett}`;
-    window.open(`https://wa.me{WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`, '_blank');
+    window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`, '_blank');
   }
 
   async function annaffiaOrtoLive() {
