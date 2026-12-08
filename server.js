@@ -10,12 +10,25 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.static(__dirname));
 
 let ultimoAnnaffiamento = 0;
+let ultimoCibo = 0;
+
+function verificaCodice(codiceInserito) {
+  const listaRaw = process.env.CODICI_VIP || 'ARDEA2026,GALLINA01,ORTO01';
+  const codiciValidi = listaRaw.split(',').map(c => c.trim().toUpperCase()).filter(Boolean);
+  return codiciValidi.includes(String(codiceInserito || '').trim().toUpperCase());
+}
 
 app.post('/api/annaffia-orto', async (req, res) => {
-  const { ortoId, nomeTarghetta } = req.body || {};
+  const { ortoId, codice } = req.body || {};
+  if (!verificaCodice(codice)) {
+    return res.status(403).json({
+      ok: false,
+      message: '🔒 Codice non valido. Riservato agli abbonati o a chi acquista il Pass Live!'
+    });
+  }
+
   const ora = Date.now();
   const cooldownMs = 60 * 1000;
-
   if (ora - ultimoAnnaffiamento < cooldownMs) {
     const secRimasti = Math.ceil((cooldownMs - (ora - ultimoAnnaffiamento)) / 1000);
     return res.status(429).json({
@@ -33,10 +46,45 @@ app.post('/api/annaffia-orto', async (req, res) => {
     }
     res.json({
       ok: true,
-      message: `Comando inviato all'elettrovalvola Shelly per ${ortoId || 'Orto N. 01'} (${nomeTarghetta || 'Ospite'})! Durata: 30 sec.`
+      message: `💧 Comando inviato all'elettrovalvola Shelly per ${ortoId || 'Orto #01'}! Durata: 30 sec (+10 pt).`
     });
   } catch (err) {
     res.status(500).json({ ok: false, message: 'Errore connessione relè Shelly: ' + err.message });
+  }
+});
+
+app.post('/api/dai-cibo', async (req, res) => {
+  const { codice } = req.body || {};
+  if (!verificaCodice(codice)) {
+    return res.status(403).json({
+      ok: false,
+      message: '🔒 Codice non valido. Riservato agli abbonati o a chi acquista il Pass Live!'
+    });
+  }
+
+  const ora = Date.now();
+  const cooldownMs = 60 * 1000;
+  if (ora - ultimoCibo < cooldownMs) {
+    const secRimasti = Math.ceil((cooldownMs - (ora - ultimoCibo)) / 1000);
+    return res.status(429).json({
+      ok: false,
+      message: `Razione appena erogata! Attendi ${secRimasti} secondi per non sovralimentare le galline.`
+    });
+  }
+
+  ultimoCibo = ora;
+  const shellyCiboUrl = process.env.SHELLY_CIBO_URL;
+
+  try {
+    if (shellyCiboUrl) {
+      await fetch(shellyCiboUrl, { method: 'POST' });
+    }
+    res.json({
+      ok: true,
+      message: '🌾 Comando inviato! Razione di granaglie bio erogata nel pollaio (+10 Punti Fattoria)!'
+    });
+  } catch (err) {
+    res.status(500).json({ ok: false, message: 'Errore connessione distributore: ' + err.message });
   }
 });
 
