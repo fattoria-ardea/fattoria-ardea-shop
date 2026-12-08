@@ -199,7 +199,35 @@
       <h2>🐔 Adotta &amp; Gioca in Fattoria — Targhetta in Legno, Webcam 24/7 &amp; Box Trimestrale</h2>
       <p>Scegli il tuo animale o la tua arnia ad Ardea (RM), personalizza la targhetta e ricevi ogni 3 mesi le Box Artigianali.</p>
     </div>
-        <div class="live-panel">
+            <div class="live-panel">
+      <h3 style="margin-top:0;color:var(--verde);" data-it="📡 Diretta Webcam Pollaio & Distributore Mangime Live" data-en="📡 Live Coop Webcam & Remote Feed Dispenser">
+        📡 Diretta Webcam Pollaio &amp; Distributore Mangime Live
+      </h3>
+      <div class="live-grid">
+        <div class="cam-box">
+          <span class="live-badge">● LIVE POLLAIO CAM — ARDEA (RM)</span>
+          <p style="margin:4px 0;" data-it="Telecamera Galline Felici & Coniglietti" data-en="Live Cam: Happy Hens & Bunnies">
+            Telecamera Galline Felici &amp; Coniglietti
+          </p>
+          <small style="color:#ccc;" data-it="Flusso pronto per Tapo C320WS / C500" data-en="Ready for Tapo C320WS / C500 stream">
+            Flusso pronto per Tapo C320WS / C500
+          </small>
+        </div>
+        <div>
+          <p style="margin-top:0;font-size:0.92rem;" data-it="🌾 Scorta Mangime: Pronto | 🥚 Uova Oggi: 6 raccolte" data-en="🌾 Feed Stock: Ready | 🥚 Eggs Today: 6 collected">
+            <strong>🌾 Scorta Mangime:</strong> Pronto | <strong>🥚 Uova Oggi:</strong> 6 raccolte
+          </p>
+          <p style="font-size:0.9rem;" data-it="Premi il pulsante qui sotto per erogare una razione di granaglie bio in diretta e guadagnare +10 Punti Fattoria:" data-en="Tap below to dispense an organic grain portion live and earn +10 Farm Points:">
+            Premi il pulsante qui sotto per erogare una razione di granaglie bio in diretta e guadagnare +10 Punti Fattoria:
+          </p>
+          <button class="btn-action" id="btn-cibo-galline" onclick="daiCiboLive()" data-it="🌾 Dai il Cibo alle Galline Ora (Live)" data-en="🌾 Feed the Hens Now (Live)">
+            🌾 Dai il Cibo alle Galline Ora (Live)
+          </button>
+          <div id="stato-cibo" style="margin-top:8px;font-weight:bold;font-size:0.88rem;color:var(--verde);"></div>
+        </div>
+      </div>
+    </div>
+
       <h3 style="margin-top:0;color:var(--verde);">📡 Diretta Webcam Pollaio &amp; Distributore Mangime Live</h3>
       <div class="live-grid">
         <div class="cam-box">
@@ -548,21 +576,26 @@
     }
     setTimeout(() => { btn.disabled = false; }, 3000);
   }
-    let ultimoCibo = 0;
+     let ultimoCibo = 0;
   function daiCiboLive() {
+    const isEn = document.getElementById('btn-en').classList.contains('active');
     const btn = document.getElementById('btn-cibo-galline');
     const stato = document.getElementById('stato-cibo');
     const ora = Date.now();
     if (ora - ultimoCibo < 60000) {
       const sec = Math.ceil((60000 - (ora - ultimoCibo)) / 1000);
       stato.style.color = '#B85D3B';
-      stato.textContent = `Razione appena erogata! Attendi ${sec} secondi per non sovralimentare le galline.`;
+      stato.textContent = isEn
+        ? `Portion just dispensed! Please wait ${sec} seconds to avoid overfeeding.`
+        : `Razione appena erogata! Attendi ${sec} secondi per non sovralimentare le galline.`;
       return;
     }
     ultimoCibo = ora;
     btn.disabled = true;
     stato.style.color = '#2D5A27';
-    stato.textContent = '🌾 Comando inviato! Razione di granaglie bio erogata nel pollaio (+10 Punti Fattoria)!';
+    stato.textContent = isEn
+      ? '🌾 Command sent! Organic grain portion dispensed in the coop (+10 Farm Points)!'
+      : '🌾 Comando inviato! Razione di granaglie bio erogata nel pollaio (+10 Punti Fattoria)!';
     const p = document.getElementById('punti-val');
     if (p) p.textContent = parseInt(p.textContent, 10) + 10;
     setTimeout(() => { btn.disabled = false; }, 3000);
