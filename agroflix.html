@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroFlix H24 - La Fattoria di Ardea</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #141414;
+      color: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #4caf50;
+      text-decoration: none;
+    }
+    .btn-back {
+      color: #fff;
+      text-decoration: none;
+      border: 1px solid #fff;
+      padding: 8px 16px;
+      border-radius: 4px;
+    }
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .hero h1 { font-size: 2.5rem; margin-bottom: 10px; }
+    .hero p { font-size: 1.2rem; color: #cccccc; margin-bottom: 30px; }
+    .price-box {
+      background: #222;
+      border: 2px solid #4caf50;
+      border-radius: 12px;
+      padding: 30px;
+      max-width: 400px;
+      margin: 0 auto 40px;
+    }
+    .price { font-size: 2.2rem; font-weight: bold; color: #4caf50; }
+    .btn-subscribe {
+      display: inline-block;
+      background-color: #4caf50;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: bold;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      margin-top: 15px;
+      width: 100%;
+    }
+    .btn-subscribe:hover { background-color: #45a049; }
+    .cams-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      padding: 20px 40px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .cam-card {
+      background: #1f1f1f;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #333;
+    }
+    .cam-placeholder {
+      height: 180px;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4caf50;
+      font-weight: bold;
+    }
+    .cam-info { padding: 15px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="/" class="logo">AgroFlix 🌿</a>
+    <a href="/" class="btn-back">← Torna alla Fattoria</a>
+  </header>
+
+  <section class="hero">
+    <h1>La Fattoria in Diretta H24</h1>
+    <p>Guarda i nostri animali, gli orti rialzati e la vita in campagna dal vivo, 24 ore su 24, direttamente da Via del Rio Torto ad Ardea.</p>
+
+    <div class="price-box">
+      <div>Abbonamento Mensile</div>
+      <div class="price">4,90 € <span style="font-size: 1rem; color: #aaa;">/ mese</span></div>
+      <p style="font-size: 0.9rem; color: #bbb;">Accesso illimitato a tutte le telecamere live + contenuti esclusivi dalla fattoria.</p>
+      <!-- Collegamento al checkout o WhatsApp -->
+      <button class="btn-subscribe" onclick="attivaAgroFlix()">Abbonati ora a 4,90 €</button>
+    </div>
+  </section>
+
+  <section class="cams-grid">
+    <div class="cam-card">
+      <div class="cam-placeholder">🔴 LIVE CAM 1 - Pollaio & Galline</div>
+      <div class="cam-info">
+        <h3>Il Pollaio Felice</h3>
+        <p style="color:#aaa; font-size:0.9rem;">Segui le nostre galline ruspanti in tempo reale.</p>
+      </div>
+    </div>
+    <div class="cam-card">
+      <div class="cam-placeholder">🔴 LIVE CAM 2 - Scuderia & Cavalla</div>
+      <div class="cam-info">
+        <h3>Area Cavalli e Coniglietti</h3>
+        <p style="color:#aaa; font-size:0.9rem;">La vita quotidiana nel recinto principale.</p>
+      </div>
+    </div>
+    <div class="cam-card">
+      <div class="cam-placeholder">🔴 LIVE CAM 3 - Orti Rialzati & Arnie</div>
+      <div class="cam-info">
+        <h3>Orti Rialzati e Apiario</h3>
+        <p style="color:#aaa; font-size:0.9rem;">Controlla la crescita delle coltivazioni Km 0.</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function attivaAgroFlix() {
+      // Se hai già una rotta Stripe su server.js, possiamo collegarla qui.
+      // Intanto apre WhatsApp precompilato per attivazione rapida:
+      const msg = encodeURIComponent("Ciao! Vorrei attivare l'abbonamento AgroFlix H24 a 4,90 €/mese.");
+      window.open("https://wa.me" + msg, "_blank");
+    }
+  </script>
+
+</body>
+</html>
