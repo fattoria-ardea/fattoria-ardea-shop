@@ -95,6 +95,32 @@ app.get('/adotta-e-gioca', (req, res) => {
 app.get('/cippato-e-verde', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
+// --- GESTIONE CODICI ACCESSO AGROFLIX / PASS LIVE ---
+const validTokens = new Map();
+validTokens.set('ARDEA2027', { expiresAt: Date.now() + 365 * 24 * 60 * 60 * 1000 });
+
+app.post('/api/genera-pass', express.json(), (req, res) => {
+  const oreValidita = (req.body && req.body.ore) || 24;
+  const codice = 'AGRO-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+  validTokens.set(codice, {
+    expiresAt: Date.now() + oreValidita * 60 * 60 * 1000
+  });
+  res.json({ codice, scadenzaOre: oreValidita });
+});
+
+app.post('/api/verifica-stream', express.json(), (req, res) => {
+  const { query, action } = req.body || {};
+  if (action === 'publish') return res.status(200).send('OK');
+
+  const params = new URLSearchParams(query || '');
+  const token = params.get('token');
+  const datiToken = validTokens.get(token);
+
+  if (datiToken && Date.now() < datiToken.expiresAt) {
+    return res.status(200).send('Autorizzato');
+  }
+  return res.status(401).send('Codice non valido o scaduto');
+});
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`La Fattoria di Ardea attiva sulla porta ${PORT}`));
