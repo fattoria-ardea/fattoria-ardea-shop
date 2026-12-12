@@ -637,6 +637,20 @@
     setTimeout(() => { btn.disabled = false; }, 3000);
   }
 
+  document.addEventListener("DOMContentLoaded", function () {
+    const video = document.getElementById('vigi-cam-1');
+    const streamUrl = 'https://vigi-stream' + '.onrender' + '.com/vigi/index.m3u8';
+
+    if (video) {
+      if (Hls.isSupported()) {
+        const hls = new Hls();
+        hls.loadSource(streamUrl);
+        hls.attachMedia(video);
+      } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+        video.src = streamUrl;
+      }
+    }
+  });
 
 </script>
 </body>
