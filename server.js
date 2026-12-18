@@ -154,7 +154,7 @@ Analizza video e audio di 12s da "${cam.nome}" (ore ${oraRoma}).
 1. SICUREZZA: Se e' notte o vedi una PERSONA SCONOSCIUTA (diversa da Fabio e Valerio), rispondi SOLO:
 ALLERTA_INTRUSO: [descrizione].
 2. VOCE: Se Fabio o Valerio parlano al microfono, trascrivi e traduci cio' che dicono con entusiasmo.
-3. ANIMALI: Altrimenti commenta galline, papere, conigli, cavalla, cagnolina Chicca, pappagallino, tartaruga o animali selvatici.
+3. ANIMALI: Altrimenti commenta galline, papere, conigli, la cavalla Luna, il cane Balto, il pappagallino, la tartaruga o animali selvatici.
 Formato esatto (no hashtag):
 IT: [Frase in italiano]
 EN: [English translation]`;
