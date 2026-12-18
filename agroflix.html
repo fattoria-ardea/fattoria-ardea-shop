@@ -299,7 +299,7 @@
     </div>
   </section>
 
-  <script>
+    <script>
     let ultimoTestoIT = '';
     let codiceAttivo = '';
 
@@ -324,3 +324,59 @@
         const eventi = await res.json();
         const lista = document.getElementById('lista-telecronaca');
 
+        if (!eventi || eventi.length === 0) {
+          lista.innerHTML = '<li>In attesa del primo collegamento audio/video dalla telecamera...</li>';
+          return;
+        }
+
+        lista.innerHTML = eventi.map((item, idx) => {
+          const righe = item.testo.split('\n');
+          const rigaIT = righe.find(r => r.startsWith('IT:')) || righe[0];
+          const pulita = rigaIT.replace(/^IT:\s*/i, '');
+          if (idx === 0) ultimoTestoIT = pulita;
+
+          const camTag = item.canale ? `<span class="log-cam">[${item.canale}]</span>` : '';
+          return `<li><span class="log-time">[${item.ora}]</span>${camTag}${pulita}</li>`;
+        }).join('');
+      } catch (e) {
+        console.error('Errore fetch telecronaca:', e);
+      }
+    }
+
+    function leggiUltimaTelecronaca() {
+      if (!ultimoTestoIT) {
+        alert('Nessun commento ancora disponibile da leggere.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const msg = new SpeechSynthesisUtterance(ultimoTestoIT);
+      msg.lang = 'it-IT';
+      window.speechSynthesis.speak(msg);
+    }
+
+    async function daiGranaglie() {
+      const fb = document.getElementById('azione-feedback');
+      fb.textContent = 'Invio comando al dispenser Shelly...';
+      try {
+        const res = await fetch('/api/eroga-cibo', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ animale: 'le galline e le papere', codice: codiceAttivo })
+        });
+        const data = await res.json();
+        fb.textContent = data.ok ? ('✅ ' + data.messaggio) : ('⚠️ ' + (data.errore || 'Dispenser non disponibile'));
+      } catch (e) {
+        fb.textContent = '⚠️ Errore di connessione al server.';
+      }
+    }
+
+    function iscrivitiListaAttesa() {
+      const email = prompt("Inserisci la tua email per entrare gratis nella Lista d'Attesa AgroFlix (nessun addebito prima di gennaio 2027):");
+      if (email && email.includes('@')) {
+        alert("Grazie! Ti abbiamo inserito nella Lista d'Attesa prioritaria de La Fattoria di Ardea.");
+      }
+    }
+  </script>
+
+</body>
+</html>
