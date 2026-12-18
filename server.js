@@ -13,137 +13,84 @@ const app = express();
 app.use(express.json({ limit: '10mb' }));
 app.use(express.static(__dirname));
 
-// Abilita CORS per sicurezza nelle chiamate API dal frontend
+// CORS per chiamate dal frontend agroflix.html / agroflix-en.html
 app.use((req, res, next) => {
   res.header('Access-Control-Allow-Origin', '*');
   res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
   next();
 });
 
-// --- 1. COMANDI SHELLY (IRRIGAZIONE E CIBO) ---
-let ultimoAnnaffiamento = 0;
-let ultimoCibo = 0;
+// --- 1. ROTTE PAGINE PRINCIPALI ---
+app.get('/adotta-e-gioca', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
+app.get('/cippato-e-verde', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 
-function verificaCodice(codiceInserito) {
-  const listaRaw = process.env.CODICI_VIP || 'ARDEA2026,ARDEA2027,GALLINA01,ORTO01';
-  const codiciValidi = listaRaw.split(',').map(c => c.trim().toUpperCase()).filter(Boolean);
-  return codiciValidi.includes(String(codiceInserito || '').trim().toUpperCase());
-}
-
-app.post('/api/annaffia-orto', async (req, res) => {
-  const { ortoId, codice } = req.body || {};
-  if (!verificaCodice(codice)) {
-    return res.status(403).json({
-      ok: false,
-      message: '🔒 Codice non valido. Riservato agli abbonati o a chi acquista il Pass Live!'
-    });
-  }
-
-  const ora = Date.now();
-  const cooldownMs = 60 * 1000;
-  if (ora - ultimoAnnaffiamento < cooldownMs) {
-    const secRimasti = Math.ceil((cooldownMs - (ora - ultimoAnnaffiamento)) / 1000);
-    return res.status(429).json({
-      ok: false,
-      message: `Irrigazione appena avviata! Attendi ${secRimasti} secondi per sicurezza.`
-    });
-  }
-
-  ultimoAnnaffiamento = ora;
-  const shellyWebhookUrl = process.env.SHELLY_WEBHOOK_URL;
-
-  try {
-    if (shellyWebhookUrl) {
-      await fetch(shellyWebhookUrl, { method: 'POST' });
-    }
-    res.json({
-      ok: true,
-      message: `💧 Comando inviato all'elettrovalvola Shelly per ${ortoId || 'Orto #01'}! Durata: 30 sec (+10 pt).`
-    });
-  } catch (err) {
-    res.status(500).json({ ok: false, message: 'Errore connessione relè Shelly: ' + err.message });
-  }
-});
-
-app.post('/api/dai-cibo', async (req, res) => {
-  const { codice } = req.body || {};
-  if (!verificaCodice(codice)) {
-    return res.status(403).json({
-      ok: false,
-      message: '🔒 Codice non valido. Riservato agli abbonati o a chi acquista il Pass Live!'
-    });
-  }
-
-  const ora = Date.now();
-  const cooldownMs = 60 * 1000;
-  if (ora - ultimoCibo < cooldownMs) {
-    const secRimasti = Math.ceil((cooldownMs - (ora - ultimoCibo)) / 1000);
-    return res.status(429).json({
-      ok: false,
-      message: `Razione appena erogata! Attendi ${secRimasti} secondi per non sovralimentare le galline.`
-    });
-  }
-
-  ultimoCibo = ora;
-  const shellyCiboUrl = process.env.SHELLY_CIBO_URL;
-
-  try {
-    if (shellyCiboUrl) {
-      await fetch(shellyCiboUrl, { method: 'POST' });
-    }
-    res.json({
-      ok: true,
-      message: '🌾 Comando inviato! Razione di granaglie bio erogata nel pollaio (+10 Punti Fattoria)!'
-    });
-  } catch (err) {
-    res.status(500).json({ ok: false, message: 'Errore connessione distributore: ' + err.message });
-  }
-});
-
-// --- 2. ROTTE PAGINE PRINCIPALI ---
-app.get('/adotta-e-gioca', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
-});
-
-app.get('/cippato-e-verde', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
-});
-
-// --- 3. GESTIONE CODICI ACCESSO AGROFLIX / PASS LIVE ---
+// --- 2. GESTIONE PASS AGROFLIX ---
 const validTokens = new Map();
 validTokens.set('ARDEA2027', { expiresAt: Date.now() + 365 * 24 * 60 * 60 * 1000 });
 
 app.post('/api/genera-pass', (req, res) => {
   const oreValidita = (req.body && req.body.ore) || 24;
   const codice = 'AGRO-' + Math.random().toString(36).substring(2, 8).toUpperCase();
-  validTokens.set(codice, {
-    expiresAt: Date.now() + oreValidita * 60 * 60 * 1000
-  });
+  validTokens.set(codice, { expiresAt: Date.now() + oreValidita * 60 * 60 * 1000 });
   res.json({ codice, scadenzaOre: oreValidita });
 });
 
 app.post('/api/verifica-stream', (req, res) => {
   const { query, action } = req.body || {};
   if (action === 'publish') return res.status(200).send('OK');
-
   const params = new URLSearchParams(query || '');
   const token = params.get('token');
   const datiToken = validTokens.get(token);
-
-  if (datiToken && Date.now() < datiToken.expiresAt) {
-    return res.status(200).send('Autorizzato');
-  }
+  if (datiToken && Date.now() < datiToken.expiresAt) return res.status(200).send('Autorizzato');
   return res.status(401).send('Codice non valido o scaduto');
 });
 
-// --- 4. TELECRONACA LIVE AI MULTI-SPECIE (GEMINI VISION + RTSP) ---
+// --- 3. DISPENSER AUTOMATICO SHELLY 1 GEN3 ---
+let ultimoCibo = 0;
+app.post('/api/eroga-cibo', async (req, res) => {
+  const { animale } = req.body || {};
+  const ora = Date.now();
+  if (ora - ultimoCibo < 60000) {
+    return res.status(429).json({ ok: false, errore: 'Attendi 60 secondi tra una razione e l\'altra.' });
+  }
+  ultimoCibo = ora;
+
+  try {
+    const r = await fetch(`${process.env.SHELLY_SERVER_URL}/device/relay/control`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        id: process.env.SHELLY_DEVICE_ID,
+        auth_key: process.env.SHELLY_AUTH_KEY,
+        channel: '0',
+        turn: 'on'
+      })
+    });
+    const dati = await r.json();
+    if (dati.isok) res.json({ ok: true, messaggio: `Coclea attivata per ${animale || 'gli animali'}!` });
+    else res.status(500).json({ ok: false, errore: 'Shelly offline' });
+  } catch (e) {
+    res.status(500).json({ ok: false, errore: e.message });
+  }
+});
+
+// --- 4. SISTEMA MULTI-CAM AI (AUDIO + VIDEO 12s + ALLERTA TELEGRAM) ---
 const genAI = process.env.GEMINI_API_KEY
   ? new GoogleGenerativeAI(process.env.GEMINI_API_KEY)
   : null;
 
 let diarioLive = [];
+let indiceCam = 0;
 
-function caricaImmagine(percorso, mimeType = 'image/jpeg') {
+// Supporta fino a 4 telecamere (accetta sia RTSP_CAM1 che RTSP_POLLAIO)
+const TELECAMERE = [
+  { nome: 'Cam 01 - Pollaio & Papere', url: process.env.RTSP_CAM1 || process.env.RTSP_POLLAIO },
+  { nome: 'Cam 02 - Recinto Conigli', url: process.env.RTSP_CAM2 },
+  { nome: 'Cam 03 - Cavalla & Ulivi', url: process.env.RTSP_CAM3 },
+  { nome: 'Cam 04 - Cancello & Orti', url: process.env.RTSP_CAM4 }
+].filter(c => Boolean(c.url));
+
+function caricaFile(percorso, mimeType) {
   if (!fs.existsSync(percorso)) return null;
   return {
     inlineData: {
@@ -153,70 +100,108 @@ function caricaImmagine(percorso, mimeType = 'image/jpeg') {
   };
 }
 
-async function analizzaTelecamera() {
-  const rtspUrl = process.env.RTSP_POLLAIO;
-  if (!rtspUrl || !genAI) {
-    console.warn('Telecronaca AI in pausa: verifica RTSP_POLLAIO e GEMINI_API_KEY su Render.');
-    return;
+async function inviaAllertaTelegram(fotoPath, messaggio) {
+  const token = process.env.TELEGRAM_BOT_TOKEN || process.env.TELEGRAM_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+  if (!token || !chatId || !fs.existsSync(fotoPath)) return;
+  try {
+    const form = new FormData();
+    form.append('chat_id', chatId);
+    form.append('caption', messaggio);
+    form.append('photo', new Blob([fs.readFileSync(fotoPath)], { type: 'image/jpeg' }), 'allerta.jpg');
+    await fetch(`https://telegram.org{token}/sendPhoto`, { method: 'POST', body: form });
+  } catch (e) {
+    console.error('Errore Telegram:', e.message);
   }
+}
 
-  const oraRoma = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Rome' }));
-  const oraCorrente = oraRoma.getHours();
-  const minutiCorrenti = oraRoma.getMinutes();
-  const isNotte = (oraCorrente >= 21 || oraCorrente < 7);
+async function analizzaTelecamera(camSpecifica = null) {
+  if (TELECAMERE.length === 0 || !genAI) return;
+  const cam = camSpecifica || TELECAMERE[indiceCam % TELECAMERE.length];
+  if (!camSpecifica) indiceCam++;
 
-  // Di notte scatta solo ogni 15 minuti per risparmiare risorse
-  if (isNotte && (minutiCorrenti % 15 !== 0)) return;
+  const clipPath = '/tmp/clip_vigi.mp4';
+  const fotoPath = '/tmp/foto_vigi.jpg';
 
-  const tempImg = '/tmp/scatto_vigi.jpg';
-  execFile(
-    ffmpegPath,
-    ['-rtsp_transport', 'tcp', '-i', rtspUrl, '-frames:v', '1', '-q:v', '4', '-y', tempImg],
-    async (err) => {
-      if (err) return console.error('Errore RTSP:', err.message);
+  execFile(ffmpegPath, [
+    '-rtsp_transport', 'tcp', '-i', cam.url,
+    '-t', '12', '-vf', 'scale=640:-2', '-r', '5',
+    '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '30',
+    '-c:a', 'aac', '-b:a', '64k', '-y', clipPath
+  ], async (err) => {
+    if (err) return console.error(`Errore RTSP (${cam.nome}):`, err.message);
 
+    execFile(ffmpegPath, ['-i', clipPath, '-frames:v', '1', '-q:v', '4', '-y', fotoPath], async () => {
       try {
         const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
         const parti = [];
-        const imgFabio = caricaImmagine(path.join(__dirname, 'fabio.jpg'));
-        const imgValerio = caricaImmagine(path.join(__dirname, 'valerio.jpg'));
-        const imgLive = caricaImmagine(tempImg);
+        const imgFabio = caricaFile(path.join(__dirname, 'fabio.jpg'), 'image/jpeg');
+        const imgValerio = caricaFile(path.join(__dirname, 'valerio.jpg'), 'image/jpeg');
+        const videoLive = caricaFile(clipPath, 'video/mp4');
+        if (!videoLive) return;
 
-        if (!imgLive) return;
+        let volti = '';
+        if (imgFabio) { parti.push(imgFabio); volti += 'Prima foto: Fabio. '; }
+        if (imgValerio) { parti.push(imgValerio); volti += 'Seconda foto: Valerio. '; }
+        parti.push(videoLive);
 
-        let ref = '';
-        if (imgFabio) { parti.push(imgFabio); ref += 'Foto 1: Fabio. '; }
-        if (imgValerio) { parti.push(imgValerio); ref += 'Foto 2: Valerio. '; }
-        parti.push(imgLive);
+        const oraRoma = new Date().toLocaleTimeString('it-IT', {
+          timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit'
+        });
 
-        const prompt = `Sei la telecronista vivace de "La Fattoria di Ardea" (campagna romana). ${ref}
-In fattoria vivono: la cagnolina Chicca, la cavalla baia, galline ovaiole (Isa Brown, Livornesi, Marans, Araucana), papere Corritrici e Mute, conigli, un pappagallino e una tartaruga.
-Guarda l'ultima immagine in diretta:
-- Se vedi Fabio o Valerio, annuncialo con calore.
-- Se passa QUALSIASI animale (domestico o selvatico come ricci, gazze, gatti, volpi), descrivi specie, colore e cosa sta facendo in UNA frase vivace.
-- Se non c'e' movimento (specie di notte), fai un breve commento dolce sulla quiete della fattoria.
-Rispondi ESATTAMENTE su due righe (senza hashtag):
+        const prompt = `Sei la telecronista vivace de "La Fattoria di Ardea" (campagna romana). ${volti}
+Analizza video e audio di 12s da "${cam.nome}" (ore ${oraRoma}).
+1. SICUREZZA: Se e' notte o vedi una PERSONA SCONOSCIUTA (diversa da Fabio e Valerio), rispondi SOLO:
+ALLERTA_INTRUSO: [descrizione].
+2. VOCE: Se Fabio o Valerio parlano al microfono, trascrivi e traduci cio' che dicono con entusiasmo.
+3. ANIMALI: Altrimenti commenta galline, papere, conigli, cavalla, cagnolina Chicca, pappagallino, tartaruga o animali selvatici.
+Formato esatto (no hashtag):
 IT: [Frase in italiano]
 EN: [English translation]`;
 
         const result = await model.generateContent([prompt, ...parti]);
         const testo = result.response.text().trim();
-        const orario = oraRoma.toTimeString().slice(0, 5);
 
-        diarioLive.unshift({ ora: orario, testo });
+        if (testo.startsWith('ALLERTA_INTRUSO')) {
+          await inviaAllertaTelegram(fotoPath, `ALLERTA SICUREZZA (${cam.nome} - ${oraRoma}): ${testo}`);
+          return;
+        }
+
+        diarioLive.unshift({ ora: oraRoma, canale: cam.nome, testo });
         if (diarioLive.length > 20) diarioLive.pop();
-        console.log(`[${orario}] Telecronaca AI:\n${testo}`);
+        console.log(`[${oraRoma}] [${cam.nome}] Telecronaca Audio/Video AI:\n${testo}`);
       } catch (e) {
         console.error('Errore Gemini:', e.message);
       }
-    }
-  );
+    });
+  });
 }
 
+// Endpoint per il sito (agroflix.html / agroflix-en.html)
 app.get('/api/telecronaca', (req, res) => res.json(diarioLive));
 
+// Pulsante rapido dal telefono per parlare in diretta davanti alla cam
+app.get('/api/ascolta-ora', (req, res) => {
+  if (TELECAMERE.length > 0) analizzaTelecamera(TELECAMERE[0]);
+  res.json({ ok: true, messaggio: 'Registrazione di 12 secondi avviata! Parla ora verso la telecamera.' });
+});
+
 setTimeout(analizzaTelecamera, 10000);
-setInterval(analizzaTelecamera, 2 * 60 * 1000); // Controllo base ogni 2 minuti
+
+// Giorno (07-21): ogni 2 minuti | Notte (21-07): ogni 15 minuti
+setInterval(() => {
+  const ora = parseInt(new Date().toLocaleTimeString('en-GB', {
+    timeZone: 'Europe/Rome', hour: '2-digit', hour12: false
+  }), 10);
+  if (ora >= 7 && ora < 21) analizzaTelecamera();
+}, 2 * 60 * 1000);
+
+setInterval(() => {
+  const ora = parseInt(new Date().toLocaleTimeString('en-GB', {
+    timeZone: 'Europe/Rome', hour: '2-digit', hour12: false
+  }), 10);
+  if (ora >= 21 || ora < 7) analizzaTelecamera();
+}, 15 * 60 * 1000);
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`La Fattoria di Ardea attiva sulla porta ${PORT}`));
+app.listen(PORT, () => console.log(`Server Multi-Cam Audio/Video AI attivo sulla porta ${PORT}`));
