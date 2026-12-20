@@ -1,381 +1,233 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AgroFlix H24 - La Fattoria di Ardea</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroFlix — La Fattoria di Ardea in Diretta H24</title>
   <style>
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background-color: #141414;
-      color: #ffffff;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background-color: #121811; color: #f4f7f2; line-height: 1.6; }
     header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 40px;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+      background: #182117; border-bottom: 1px solid #2e3b2b; padding: 14px 20px;
+      display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100;
     }
-    .logo {
-      font-size: 1.8rem;
-      font-weight: bold;
-      color: #4caf50;
-      text-decoration: none;
+    .logo { font-weight: 800; font-size: 1.2rem; color: #f4c430; letter-spacing: 0.5px; text-decoration: none; }
+    .nav-right { display: flex; gap: 10px; align-items: center; }
+    .btn-lang, .btn-back {
+      background: #233021; color: #f4f7f2; border: 1px solid #3c4f38; padding: 6px 12px;
+      border-radius: 8px; text-decoration: none; font-size: 0.85rem; font-weight: 600;
     }
-    .nav-actions { display: flex; gap: 12px; align-items: center; }
-    .btn-back {
-      color: #fff;
-      text-decoration: none;
-      border: 1px solid #fff;
-      padding: 8px 16px;
-      border-radius: 6px;
-      font-size: 0.9rem;
+    .container { max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
+    
+    /* Schermata Blocco / Codice Anteprima */
+    #login-gate {
+      background: #182117; border: 1px solid #2e3b2b; border-radius: 16px; padding: 32px 20px;
+      text-align: center; max-width: 480px; margin: 40px auto;
     }
-    .hero {
-      text-align: center;
-      padding: 40px 20px 20px;
-      max-width: 900px;
-      margin: 0 auto;
+    #login-gate h1 { color: #f4c430; font-size: 1.6rem; margin-bottom: 10px; }
+    #login-gate p { color: #c4d1c0; font-size: 0.95rem; margin-bottom: 20px; }
+    .input-code {
+      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #3c4f38;
+      background: #121811; color: #fff; font-size: 1rem; text-align: center; text-transform: uppercase;
+      margin-bottom: 12px;
     }
-    .hero h1 { font-size: 2.3rem; margin-bottom: 10px; }
-    .hero p { font-size: 1.1rem; color: #cccccc; margin-bottom: 25px; }
-
-    /* Box Accesso Anteprima ARDEA2027 & Lista d'Attesa */
-    .access-box {
-      background: #1e1e1e;
-      border: 2px solid #4caf50;
-      border-radius: 12px;
-      padding: 24px;
-      max-width: 520px;
-      margin: 0 auto 30px;
-    }
-    .badge-prelancio {
-      display: inline-block;
-      background: #2e5a27;
-      color: #a5d6a7;
-      font-size: 0.8rem;
-      font-weight: bold;
-      padding: 4px 10px;
-      border-radius: 20px;
-      margin-bottom: 10px;
-    }
-    .code-form {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      margin-top: 15px;
-      flex-wrap: wrap;
-    }
-    .code-input {
-      padding: 12px 16px;
-      border-radius: 6px;
-      border: 1px solid #444;
-      background: #111;
-      color: #fff;
-      font-size: 1rem;
-      text-transform: uppercase;
-      width: 200px;
-      text-align: center;
-    }
-    .btn-primary {
-      background-color: #4caf50;
-      color: white;
-      font-size: 1rem;
-      font-weight: bold;
-      padding: 12px 22px;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .btn-primary:hover { background-color: #43a047; }
-    .btn-secondary {
-      background-color: #2b2b2b;
-      color: #fff;
-      border: 1px solid #555;
-      padding: 10px 18px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      margin-top: 12px;
+    .btn-enter {
+      width: 100%; padding: 12px; border-radius: 10px; border: none; background: #2e8b57;
+      color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer;
     }
 
-    /* Area Diretta & Telecronaca AI (Sbloccata con codice ARDEA2027) */
-    #live-theater {
-      display: none;
-      max-width: 960px;
-      margin: 0 auto 50px;
-      padding: 0 20px;
+    /* Area Diretta */
+    #live-dashboard { display: none; }
+    .hero-live { margin-bottom: 20px; }
+    .badge-live {
+      display: inline-block; background: #d93829; color: #fff; font-weight: 700; font-size: 0.78rem;
+      padding: 4px 10px; border-radius: 20px; margin-bottom: 8px; letter-spacing: 0.5px;
     }
+    .hero-live h1 { font-size: 1.55rem; color: #fff; margin-bottom: 6px; }
+    .hero-live p { color: #b8c7b4; font-size: 0.95rem; }
+
+    /* Player YouTube */
     .video-wrapper {
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
-      border-radius: 12px;
-      background: #000;
-      border: 1px solid #333;
+      position: relative; width: 100%; padding-bottom: 56.25%; border-radius: 14px;
+      overflow: hidden; background: #000; border: 1px solid #2e3b2b; margin-bottom: 22px;
     }
     .video-wrapper iframe {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      border: 0;
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;
     }
-    .ai-box {
-      margin-top: 20px;
-      background: #1c241b;
-      border-left: 5px solid #4caf50;
-      border-radius: 8px;
-      padding: 20px;
-    }
-    .ai-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .ai-title {
-      font-size: 1.15rem;
-      font-weight: bold;
-      color: #81c784;
-    }
-    .ai-controls { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn-voice {
-      background: #4caf50;
-      color: #fff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 6px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .btn-feed {
-      background: #ff9800;
-      color: #111;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 6px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    #lista-telecronaca {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      max-height: 260px;
-      overflow-y: auto;
-    }
-    #lista-telecronaca li {
-      padding: 10px 0;
-      border-bottom: 1px solid #2e3b2d;
-      line-height: 1.45;
-    }
-    .log-time { color: #81c784; font-weight: bold; margin-right: 6px; }
-    .log-cam { color: #aaa; font-size: 0.85rem; margin-right: 6px; }
 
-    /* Griglia Anteprima Cam */
-    .cams-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-      padding: 20px 40px 60px;
-      max-width: 1200px;
-      margin: 0 auto;
+    /* Box Telecronaca Live AI */
+    .ai-box {
+      background: #182117; border: 1px solid #2e3b2b; border-left: 5px solid #38b000;
+      border-radius: 14px; padding: 18px; margin-bottom: 24px;
     }
+    .ai-box h2 { font-size: 1.15rem; color: #a7e88a; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .controls-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .btn-voice {
+      background: #2e8b57; color: #fff; border: none; padding: 10px 16px; border-radius: 10px;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    }
+    .btn-snack {
+      background: #f49d1a; color: #121811; border: none; padding: 10px 16px; border-radius: 10px;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    }
+    .btn-snack-horse {
+      background: #e07a5f; color: #fff; border: none; padding: 10px 16px; border-radius: 10px;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    }
+    #esito-snack { font-size: 0.88rem; color: #f4c430; margin-bottom: 10px; font-weight: 600; }
+
+    /* Griglia Telecamere */
+    .cams-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
     .cam-card {
-      background: #1f1f1f;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid #333;
+      background: #182117; border: 1px solid #2e3b2b; border-radius: 12px; padding: 16px; text-align: center;
     }
-    .cam-placeholder {
-      height: 150px;
-      background: #0d0d0d;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #4caf50;
-      font-weight: bold;
-      text-align: center;
-      padding: 10px;
-    }
-    .cam-info { padding: 15px; }
+    .cam-status { font-weight: 700; font-size: 0.92rem; color: #f4f7f2; margin-bottom: 4px; }
+    .cam-sub { font-size: 0.82rem; color: #95a690; }
   </style>
 </head>
 <body>
 
   <header>
-    <a href="/" class="logo">AgroFlix 🌿</a>
-    <div class="nav-actions">
-      <a href="/agroflix-en.html" class="btn-back">🇬🇧 EN</a>
-      <a href="/" class="btn-back">← Torna alla Fattoria</a>
+    <a href="index.html" class="logo">🌿 AGROFLIX — ARDEA</a>
+    <div class="nav-right">
+      <a href="agroflix-en.html" class="btn-lang">🇬🇧 EN</a>
+      <a href="index.html" class="btn-back">← Sito</a>
     </div>
   </header>
 
-  <section class="hero">
-    <h1>La Fattoria in Diretta H24</h1>
-    <p>Segui dal vivo Balto, la cavalla Luna, le galline, le papere, i conigli e gli orti di Via del Rio Torto ad Ardea con la nostra Telecronista AI.</p>
-    <!-- Box Sblocco Anteprima Gratuita -->
-    <div id="gate-box" class="access-box">
-      <span class="badge-prelancio">ANTEPRIMA GRATUITA PRE-LANCIO</span>
-      <h3 style="margin: 6px 0;">Inserisci il Codice Pass Live</h3>
-      <p style="font-size: 0.9rem; color: #bbb; margin: 0;">
-        Usa il codice anteprima <strong>ARDEA2027</strong> per guardare la diretta e ascoltare la telecronista AI.
-      </p>
-      <div class="code-form">
-        <input type="text" id="codice-pass" class="code-input" value="ARDEA2027" placeholder="Codice Pass">
-        <button class="btn-primary" onclick="sbloccaDiretta()">Entra in Diretta</button>
+  <div class="container">
+
+    <!-- GATE DI ACCESSO ANTEPRIMA -->
+    <div id="login-gate">
+      <h1>🌿 AgroFlix Live H24</h1>
+      <p>Segui in diretta dalla campagna romana di Ardea le nostre galline, i conigli, il cane Balto e la cavalla Luna con la nostra Telecronista AI.</p>
+      <input type="text" id="codice-accesso" class="input-code" placeholder="Inserisci codice anteprima (es. ARDEA2027)" />
+      <button onclick="verificaCodice()" class="btn-enter">Entra nella Diretta Live</button>
+      <p id="errore-codice" style="color:#ff6b6b; font-size:0.85rem; margin-top:10px; display:none;">Codice non valido. Usa il codice anteprima gratuito ARDEA2027.</p>
+    </div>
+
+    <!-- DASHBOARD DIRETTA -->
+    <div id="live-dashboard">
+      <div class="hero-live">
+        <span class="badge-live">● DIRETTA CAMPAGNA ROMANA</span>
+        <h1>La Fattoria in Diretta H24</h1>
+        <p>Segui dal vivo le galline, i conigli, il cane Balto e la cavalla Luna ad Ardea con la nostra Telecronista AI.</p>
       </div>
-      <div id="errore-pass" style="color: #ff6b6b; font-size: 0.9rem; margin-top: 10px;"></div>
-      <hr style="border: 0; border-top: 1px solid #333; margin: 18px 0;">
-      <p style="font-size: 0.85rem; color: #aaa; margin: 0;">
-        Abbonamento H24 (4,90 €/mese) disponibile da gennaio 2027 all'apertura ufficiale.
-      </p>
-      <button class="btn-secondary" onclick="iscrivitiListaAttesa()">📋 Iscriviti Gratis alla Lista d'Attesa</button>
-    </div>
-  </section>
 
-  <!-- Sezione Diretta Video + Telecronaca AI -->
-  <section id="live-theater">
-    <div class="video-wrapper">
-      <!-- Sostituisci TUO_ID_VIDEO_YOUTUBE con l'ID della diretta YouTube Non in elenco -->
-      <iframe
-        id="yt-player"
-        src="https://youtube.com/embed/-8KOFITJzhQ?autoplay=1&mute=1"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen>
-      </iframe>
-    </div>
+      <!-- PLAYER YOUTUBE LIVE -->
+      <div class="video-wrapper">
+        <iframe
+          src="https://youtube.com"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
 
-    <div class="ai-box">
-      <div class="ai-header">
-        <div class="ai-title">🎙️ Telecronaca Live AI — La Fattoria di Ardea</div>
-        <div class="ai-controls">
-          <button class="btn-voice" onclick="leggiUltimaTelecronaca()">🔊 Ascolta la Telecronista Live</button>
-          <button class="btn-feed" onclick="daiGranaglie()">🌾 Dai Granaglie alle Galline</button>
+      <!-- RIQUADRO TELECRONACA AI + DISPENSER SHELLY -->
+      <div class="ai-box">
+        <h2>🎙️ Telecronaca Live AI — La Fattoria di Ardea</h2>
+        
+        <div class="controls-row">
+          <button onclick="leggiNotiziario()" class="btn-voice">🔊 Ascolta la Telecronista Live</button>
+          <button onclick="daiSnack('galline')" class="btn-snack">🌾 Dai Granaglie alle Galline</button>
+          <button onclick="daiSnack('cavalla Luna')" class="btn-snack-horse">🥕 Dai Carote a Luna</button>
+        </div>
+
+        <div id="esito-snack"></div>
+
+        <div id="lista-diario-ai">
+          <p style="color:#a3b19f;">In attesa del primo collegamento audio/video dalla telecamera...</p>
         </div>
       </div>
-      <div id="azione-feedback" style="color: #ffd54f; font-size: 0.9rem; margin-bottom: 10px;"></div>
-      <ul id="lista-telecronaca">
-        <li>Caricamento aggiornamenti dalla fattoria in corso...</li>
-      </ul>
-    </div>
-  </section>
 
-  <section class="cams-grid">
-    <div class="cam-card">
-      <div class="cam-placeholder">🔴 CAM 01 — Pollaio & Papere</div>
-      <div class="cam-info">
-        <h3>Il Pollaio Felice</h3>
-        <p style="color:#aaa; font-size:0.9rem;">Galline ovaiole (Isa Brown, Livornesi, Marans, Araucana) e papere.</p>
+      <!-- CANALI MULTI-CAM -->
+      <div class="cams-grid">
+        <div class="cam-card">
+          <div class="cam-status">🔴 CAM 01 — Pollaio & Papere</div>
+          <div class="cam-sub">Attiva H24 • Audio & Video AI</div>
+        </div>
+        <div class="cam-card">
+          <div class="cam-status">🟡 CAM 02 — Conigli & Recinto</div>
+          <div class="cam-sub">Prossima attivazione</div>
+        </div>
+        <div class="cam-card">
+          <div class="cam-status">🟡 CAM 03 — Cavalla Luna & Ulivi</div>
+          <div class="cam-sub">Prossima attivazione</div>
+        </div>
+        <div class="cam-card">
+          <div class="cam-status">🟡 CAM 04 — Orti Rialzati</div>
+          <div class="cam-sub">Prossima attivazione</div>
+        </div>
       </div>
     </div>
-    <div class="cam-card">
-      <div class="cam-placeholder">🟡 CAM 02 — Recinto Conigli</div>
-      <div class="cam-info">
-        <h3>Area Conigli e Tartaruga</h3>
-        <p style="color:#aaa; font-size:0.9rem;">La vita quotidiana dei piccoli ospiti della fattoria.</p>
-      </div>
-    </div>
-    <div class="cam-card">
-      <div class="cam-placeholder">🟡 CAM 03 — Cavalla & Ulivi</div>
-      <div class="cam-info">
-        <h3>Pascolo e Uliveto</h3>
-        <p style="color:#aaa; font-size:0.9rem;">La cavalla Luna e Balto all'aperto.</p>
-      </div>
-    </div>
-    <div class="cam-card">
-      <div class="cam-placeholder">🟡 CAM 04 — Cancello & Orti</div>
-      <div class="cam-info">
-        <h3>Orti Rialzati Km 0</h3>
-        <p style="color:#aaa; font-size:0.9rem;">Controlla la crescita delle coltivazioni biologiche.</p>
-      </div>
-    </div>
-  </section>
 
-    <script>
-    let ultimoTestoIT = '';
-    let codiceAttivo = '';
+  </div>
 
-    function sbloccaDiretta() {
-      const input = document.getElementById('codice-pass').value.trim().toUpperCase();
-      const errBox = document.getElementById('errore-pass');
-
-      if (input === 'ARDEA2027' || input.startsWith('AGRO-')) {
-        codiceAttivo = input;
-        document.getElementById('gate-box').style.display = 'none';
-        document.getElementById('live-theater').style.display = 'block';
-        aggiornaTelecronaca();
-        setInterval(aggiornaTelecronaca, 30000);
+  <script>
+    // Gestione accesso con codice anteprima gratuito ARDEA2027
+    function verificaCodice() {
+      const val = document.getElementById('codice-accesso').value.trim().toUpperCase();
+      if (val === 'ARDEA2027') {
+        localStorage.setItem('agroflix_pass', 'ARDEA2027');
+        mostraDashboard();
       } else {
-        errBox.textContent = 'Codice non valido. Usa il codice anteprima gratuito ARDEA2027.';
+        document.getElementById('errore-codice').style.display = 'block';
       }
     }
 
+    function mostraDashboard() {
+      document.getElementById('login-gate').style.display = 'none';
+      document.getElementById('live-dashboard').style.display = 'block';
+      aggiornaTelecronaca();
+    }
+
+    // Controlla se l'utente ha già inserito il codice in precedenza
+    if (localStorage.getItem('agroflix_pass') === 'ARDEA2027') {
+      mostraDashboard();
+    }
+
+    // Aggiorna la lista dei commenti AI dal server Render
     async function aggiornaTelecronaca() {
       try {
         const res = await fetch('/api/telecronaca');
-        const eventi = await res.json();
-        const lista = document.getElementById('lista-telecronaca');
+        const lista = await res.json();
+        const box = document.getElementById('lista-diario-ai');
+        if (!box) return;
 
-        if (!eventi || eventi.length === 0) {
-          lista.innerHTML = '<li>In attesa del primo collegamento audio/video dalla telecamera...</li>';
+        if (!lista || lista.length === 0) {
+          box.innerHTML = '<p style="color:#a3b19f;">In attesa del primo collegamento audio/video dalla telecamera...</p>';
           return;
         }
 
-        lista.innerHTML = eventi.map((item, idx) => {
-          const righe = item.testo.split('\n');
-          const rigaIT = righe.find(r => r.startsWith('IT:')) || righe[0];
-          const pulita = rigaIT.replace(/^IT:\s*/i, '');
-          if (idx === 0) ultimoTestoIT = pulita;
-
-          const camTag = item.canale ? `<span class="log-cam">[${item.canale}]</span>` : '';
-          return `<li><span class="log-time">[${item.ora}]</span>${camTag}${pulita}</li>`;
-        }).join('');
+        box.innerHTML = lista.map(item => `
+          <div style="padding: 12px 0; border-bottom: 1px solid #2e3b2b; line-height: 1.55;">
+            <div style="font-size: 0.9rem; margin-bottom: 4px;">
+              <strong style="color: #f4c430;">[${item.ora}]</strong>
+              <span style="color: #a3b19f;">[${item.canale || 'Cam 01 - Pollaio & Papere'}]</span>
+            </div>
+            <div style="white-space: pre-line; color: #f4f7f2;">${item.testo}</div>
+          </div>
+        `).join('');
       } catch (e) {
-        console.error('Errore fetch telecronaca:', e);
+        console.error('Errore lettura telecronaca:', e);
       }
     }
 
-    function leggiUltimaTelecronaca() {
-      if (!ultimoTestoIT) {
+    // Legge ad alta voce l'ultimo commento in italiano
+    function leggiNotiziario() {
+      const primoBlocco = document.querySelector('#lista-diario-ai div div:last-child');
+      if (!primoBlocco) {
         alert('Nessun commento ancora disponibile da leggere.');
         return;
       }
+      const rigaItaliana = primoBlocco.innerText.split('\n')[0].replace('🇮🇹 IT:', '').trim();
+      const voce = new SpeechSynthesisUtterance(rigaItaliana);
+      voce.lang = 'it-IT';
+      voce.rate = 1.02;
+      voce.pitch = 1.05;
       window.speechSynthesis.cancel();
-      const msg = new SpeechSynthesisUtterance(ultimoTestoIT);
-      msg.lang = 'it-IT';
-      window.speechSynthesis.speak(msg);
+      window.speechSynthesis.speak(voce);
     }
 
-    async function daiGranaglie() {
-      const fb = document.getElementById('azione-feedback');
-      fb.textContent = 'Invio comando al dispenser Shelly...';
-      try {
-        const res = await fetch('/api/eroga-cibo', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ animale: 'le galline e le papere', codice: codiceAttivo })
-        });
-        const data = await res.json();
-        fb.textContent = data.ok ? ('✅ ' + data.messaggio) : ('⚠️ ' + (data.errore || 'Dispenser non disponibile'));
-      } catch (e) {
-        fb.textContent = '⚠️ Errore di connessione al server.';
-      }
-    }
-
-    function iscrivitiListaAttesa() {
-      const email = prompt("Inserisci la tua email per entrare gratis nella Lista d'Attesa AgroFlix (nessun addebito prima di gennaio 2027):");
-      if (email && email.includes('@')) {
-        alert("Grazie! Ti abbiamo inserito nella Lista d'Attesa prioritaria de La Fattoria di Ardea.");
-      }
-    }
-  </script>
-
-</body>
-</html>
+    // Aziona lo Shelly 1 Gen3 per la mangiatoia automatica
+    async function daiSnack(animale) {
