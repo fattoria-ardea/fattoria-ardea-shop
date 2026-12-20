@@ -19,7 +19,6 @@
     }
     .container { max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
 
-    /* Gate di accesso */
     #login-gate {
       background: #182117; border: 1px solid #2e3b2b; border-radius: 16px; padding: 32px 20px;
       text-align: center; max-width: 480px; margin: 30px auto;
@@ -36,7 +35,6 @@
       color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer;
     }
 
-    /* Dashboard Live */
     #live-dashboard { display: none; }
     .hero-live { margin-bottom: 20px; }
     .badge-live {
@@ -94,16 +92,14 @@
 
   <div class="container">
 
-    <!-- GATE DI ACCESSO -->
     <div id="login-gate">
       <h1>🌿 AgroFlix Live H24</h1>
       <p>Segui in diretta dalla campagna romana di Ardea le nostre galline, i conigli, il cane Balto e la cavalla Luna con la nostra Telecronista AI.</p>
       <input type="text" id="codice-accesso" class="input-code" value="ARDEA2027" placeholder="Inserisci codice ARDEA2027" />
-      <button type="button" onclick="verificaCodice()" class="btn-enter">Entra nella Diretta Live</button>
+      <button type="button" id="btn-entra" class="btn-enter">Entra nella Diretta Live</button>
       <p id="errore-codice" style="color:#ff6b6b; font-size:0.85rem; margin-top:10px; display:none;">Codice non valido. Usa il codice anteprima gratuito ARDEA2027.</p>
     </div>
 
-    <!-- DASHBOARD LIVE -->
     <div id="live-dashboard">
       <div class="hero-live">
         <span class="badge-live">● DIRETTA CAMPAGNA ROMANA</span>
@@ -111,7 +107,6 @@
         <p>Segui dal vivo le galline, i conigli, il cane Balto e la cavalla Luna ad Ardea con la nostra Telecronista AI.</p>
       </div>
 
-      <!-- PLAYER YOUTUBE LIVE -->
       <div class="video-wrapper">
         <iframe
           src="https://youtube.com"
@@ -120,14 +115,13 @@
         </iframe>
       </div>
 
-      <!-- TELECRONACA AI + DISPENSER SHELLY -->
       <div class="ai-box">
         <h2>🎙️ Telecronaca Live AI — La Fattoria di Ardea</h2>
         
         <div class="controls-row">
-          <button type="button" onclick="leggiNotiziario()" class="btn-voice">🔊 Ascolta la Telecronista Live</button>
-          <button type="button" onclick="daiSnack('galline')" class="btn-snack">🌾 Dai Granaglie alle Galline</button>
-          <button type="button" onclick="daiSnack('cavalla Luna')" class="btn-snack-horse">🥕 Dai Carote a Luna</button>
+          <button type="button" id="btn-voce" class="btn-voice">🔊 Ascolta la Telecronista Live</button>
+          <button type="button" id="btn-galline" class="btn-snack">🌾 Dai Granaglie alle Galline</button>
+          <button type="button" id="btn-luna" class="btn-snack-horse">🥕 Dai Carote a Luna</button>
         </div>
 
         <div id="esito-snack"></div>
@@ -137,7 +131,6 @@
         </div>
       </div>
 
-      <!-- CANALI MULTI-CAM -->
       <div class="cams-grid">
         <div class="cam-card">
           <div class="cam-status">🔴 CAM 01 — Pollaio & Papere</div>
@@ -168,7 +161,7 @@
     }
 
     function verificaCodice() {
-      const val = document.getElementById('codice-accesso').value.trim().toUpperCase();
+      var val = document.getElementById('codice-accesso').value.trim().toUpperCase();
       if (val === 'ARDEA2027') {
         try { localStorage.setItem('agroflix_pass', 'ARDEA2027'); } catch (e) {}
         mostraDashboard();
@@ -176,6 +169,8 @@
         document.getElementById('errore-codice').style.display = 'block';
       }
     }
+
+    document.getElementById('btn-entra').addEventListener('click', verificaCodice);
 
     try {
       if (localStorage.getItem('agroflix_pass') === 'ARDEA2027') {
@@ -185,9 +180,9 @@
 
     async function aggiornaTelecronaca() {
       try {
-        const res = await fetch('/api/telecronaca');
-        const lista = await res.json();
-        const box = document.getElementById('lista-diario-ai');
+        var res = await fetch('/api/telecronaca');
+        var lista = await res.json();
+        var box = document.getElementById('lista-diario-ai');
         if (!box) return;
 
         if (!lista || lista.length === 0) {
@@ -195,28 +190,28 @@
           return;
         }
 
-        box.innerHTML = lista.map(item => `
-          <div style="padding: 12px 0; border-bottom: 1px solid #2e3b2b; line-height: 1.55;">
-            <div style="font-size: 0.9rem; margin-bottom: 4px;">
-              <strong style="color: #f4c430;">[${item.ora}]</strong>
-              <span style="color: #a3b19f;">[${item.canale || 'Cam 01 - Pollaio & Papere'}]</span>
-            </div>
-            <div style="white-space: pre-line; color: #f4f7f2;">${item.testo}</div>
-          </div>
-        `).join('');
+        box.innerHTML = lista.map(function(item) {
+          return '<div style="padding: 12px 0; border-bottom: 1px solid #2e3b2b; line-height: 1.55;">' +
+            '<div style="font-size: 0.9rem; margin-bottom: 4px;">' +
+              '<strong style="color: #f4c430;">[' + item.ora + ']</strong> ' +
+              '<span style="color: #a3b19f;">[' + (item.canale || 'Cam 01 - Pollaio & Papere') + ']</span>' +
+            '</div>' +
+            '<div style="white-space: pre-line; color: #f4f7f2;">' + item.testo + '</div>' +
+          '</div>';
+        }).join('');
       } catch (e) {
         console.error('Errore lettura telecronaca:', e);
       }
     }
 
     function leggiNotiziario() {
-      const primoBlocco = document.querySelector('#lista-diario-ai div div:last-child');
+      var primoBlocco = document.querySelector('#lista-diario-ai div div:last-child');
       if (!primoBlocco) {
         alert('Nessun commento ancora disponibile da leggere.');
         return;
       }
-      const rigaItaliana = primoBlocco.innerText.split('\n')[0].replace('🇮🇹 IT:', '').trim();
-      const voce = new SpeechSynthesisUtterance(rigaItaliana);
+      var rigaItaliana = primoBlocco.innerText.split('\n')[0].replace('🇮🇹 IT:', '').trim();
+      var voce = new SpeechSynthesisUtterance(rigaItaliana);
       voce.lang = 'it-IT';
       voce.rate = 1.02;
       voce.pitch = 1.05;
@@ -225,11 +220,18 @@
     }
 
     async function daiSnack(animale) {
-      const esito = document.getElementById('esito-snack');
-      esito.innerText = '⏳ Invio comando a ' + animale + '...';
+      var esito = document.getElementById('esito-snack');
+      esito.innerText = 'Invio comando a ' + animale + '...';
       try {
-        const res = await fetch('/api/eroga-cibo', {
+        var res = await fetch('/api/eroga-cibo', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ animale: animale })
         });
+        var dati = await res.json();
+        if (dati.ok) {
+          esito.innerText = 'Comando inviato: ' + dati.messaggio;
+        } else {
+          esito.innerText = 'Avviso: ' + dati.errore;
+        }
+      } catch (err) {
