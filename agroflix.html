@@ -234,7 +234,15 @@
         } else {
           esito.innerText = 'Avviso: ' + dati.errore;
         }
+      
       } catch (err) {
+        esito.innerText = 'Errore di rete: ' + err.message;
+      }
+    }
+    document.getElementById('btn-voce').addEventListener('click', leggiNotiziario);
+    document.getElementById('btn-galline').addEventListener('click', function() { daiSnack('galline'); });
+    document.getElementById('btn-luna').addEventListener('click', function() { daiSnack('cavalla Luna'); });
+    setInterval(aggiornaTelecronaca, 30000);
   </script>
 </body>
 </html>
