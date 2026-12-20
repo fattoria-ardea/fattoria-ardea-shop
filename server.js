@@ -27,7 +27,7 @@ if (fs.existsSync(FILE_STORICO)) {
 }
 
 function salvaCommento(ora, canale, testo) {
-  diarioLive.unshift({ ora, canale, testo: `[${canale}] ${testo}` });
+  diarioLive.unshift({ ora, canale, testo });
   if (diarioLive.length > 30) diarioLive.pop();
   try {
     fs.writeFileSync(FILE_STORICO, JSON.stringify(diarioLive, null, 2));
@@ -54,7 +54,7 @@ const telecamere = [
 
 let indiceCam = 0;
 
-async function inviaAllertaTelegram(messaggio, percorsoVideoOImmagine) {
+async function inviaAllertaTelegram(messaggio) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
   if (!token || !chatId) return;
@@ -130,14 +130,17 @@ Rispondi OBBLIGATORIAMENTE su due righe (prima in italiano e subito sotto la tra
 🇮🇹 IT: [Frase breve e vivace in italiano]
 🇬🇧 EN: [Natural and lively English translation]`;
 
-      const result = await model.generateContent([prompt, ...parti]);
+      const result = await model.generateContent({
+        contents: [{ role: 'user', parts: [{ text: prompt }, ...parti] }],
+        generationConfig: { maxOutputTokens: 250, temperature: 0.7 }
+      });
+
       const rispostaAI = result.response.text().trim();
 
       if (rispostaAI.includes('ALLARME_INTRUSO')) {
         console.warn(`[${oraItalia}] ⚠️ ALLERTA INTRUSO rilevata su ${cam.nome}!`);
         await inviaAllertaTelegram(
-          `⚠️ ALLERTA SICUREZZA – La Fattoria di Ardea\nRilevata persona sconosciuta su ${cam.nome} alle ${oraItalia}! Controlla subito l'app TP-Link VIGI.`,
-          clipPath
+          `⚠️ ALLERTA SICUREZZA – La Fattoria di Ardea\nRilevata persona sconosciuta su ${cam.nome} alle ${oraItalia}! Controlla subito l'app TP-Link VIGI.`
         );
         return;
       }
