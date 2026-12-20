@@ -133,7 +133,7 @@ async function analizzaTelecamera(camSpecifica = null) {
 
     execFile(ffmpegPath, ['-i', clipPath, '-frames:v', '1', '-q:v', '4', '-y', fotoPath], async () => {
       try {
-        const model = genAI.getGenerativeModel({ model: 'gemini-3.5-flash-lite');
+        const model = genAI.getGenerativeModel({ model: 'gemini-3.5-flash-lite'});
         const parti = [];
         const imgFabio = caricaFile(path.join(__dirname, 'fabio.jpg'), 'image/jpeg');
         const imgValerio = caricaFile(path.join(__dirname, 'valerio.jpg'), 'image/jpeg');
