@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroFlix — La Fattoria di Ardea 24/7 Live</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background-color: #121811; color: #f4f7f2; line-height: 1.6; }
+    header {
+      background: #182117; border-bottom: 1px solid #2e3b2b; padding: 14px 20px;
+      display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100;
+    }
+    .logo { font-weight: 800; font-size: 1.15rem; color: #f4c430; letter-spacing: 0.5px; text-decoration: none; }
+    .nav-right { display: flex; gap: 10px; align-items: center; }
+    .btn-lang, .btn-back {
+      background: #233021; color: #f4f7f2; border: 1px solid #3c4f38; padding: 6px 12px;
+      border-radius: 8px; text-decoration: none; font-size: 0.85rem; font-weight: 600;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
+
+    #login-gate {
+      background: #182117; border: 1px solid #2e3b2b; border-radius: 16px; padding: 32px 20px;
+      text-align: center; max-width: 480px; margin: 30px auto;
+    }
+    #login-gate h1 { color: #f4c430; font-size: 1.6rem; margin-bottom: 10px; }
+    #login-gate p { color: #c4d1c0; font-size: 0.95rem; margin-bottom: 20px; }
+    .input-code {
+      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #3c4f38;
+      background: #121811; color: #fff; font-size: 1rem; text-align: center; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .btn-enter {
+      width: 100%; padding: 13px; border-radius: 10px; border: none; background: #2e8b57;
+      color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer;
+    }
+
+    #live-dashboard { display: none; }
+    .hero-live { margin-bottom: 20px; }
+    .badge-live {
+      display: inline-block; background: #d93829; color: #fff; font-weight: 700; font-size: 0.78rem;
+      padding: 4px 10px; border-radius: 20px; margin-bottom: 8px; letter-spacing: 0.5px;
+    }
+    .hero-live h1 { font-size: 1.55rem; color: #fff; margin-bottom: 6px; }
+    .hero-live p { color: #b8c7b4; font-size: 0.95rem; }
+
+    .video-wrapper {
+      position: relative; width: 100%; padding-bottom: 56.25%; border-radius: 14px;
+      overflow: hidden; background: #000; border: 1px solid #2e3b2b; margin-bottom: 22px;
+    }
+    .video-wrapper iframe {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;
+    }
+
+    .ai-box {
+      background: #182117; border: 1px solid #2e3b2b; border-left: 5px solid #38b000;
+      border-radius: 14px; padding: 18px; margin-bottom: 24px;
+    }
+    .ai-box h2 { font-size: 1.15rem; color: #a7e88a; margin-bottom: 14px; }
+    .controls-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .btn-voice {
+      background: #2e8b57; color: #fff; border: none; padding: 10px 16px; border-radius: 10px;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    }
+    .btn-snack {
+      background: #f49d1a; color: #121811; border: none; padding: 10px 16px; border-radius: 10px;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    }
+    .btn-snack-horse {
+      background: #e07a5f; color: #fff; border: none; padding: 10px 16px; border-radius: 10px;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    }
+    #esito-snack { font-size: 0.88rem; color: #f4c430; margin-bottom: 10px; font-weight: 600; }
+
+    .cams-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .cam-card {
+      background: #182117; border: 1px solid #2e3b2b; border-radius: 12px; padding: 16px; text-align: center;
+    }
+    .cam-status { font-weight: 700; font-size: 0.92rem; color: #f4f7f2; margin-bottom: 4px; }
+    .cam-sub { font-size: 0.82rem; color: #95a690; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">🌿 AGROFLIX — ARDEA</a>
+    <div class="nav-right">
+      <a href="agroflix.html" class="btn-lang">🇮🇹 IT</a>
+      <a href="index.html" class="btn-back">← Home</a>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <div id="login-gate">
+      <h1>🌿 AgroFlix 24/7 Live</h1>
+      <p>Watch our hens, rabbits, Balto the dog, and Luna the mare live from the Roman countryside in Ardea with our AI Farm Commentator.</p>
+      <input type="text" id="codice-accesso" class="input-code" value="ARDEA2027" placeholder="Enter preview code ARDEA2027" />
+      <button type="button" id="btn-entra" class="btn-enter">Enter Live Stream</button>
+      <p id="errore-codice" style="color:#ff6b6b; font-size:0.85rem; margin-top:10px; display:none;">Invalid code. Use the free preview code ARDEA2027.</p>
+    </div>
+
+    <div id="live-dashboard">
+      <div class="hero-live">
+        <span class="badge-live">● ROMAN COUNTRYSIDE LIVE</span>
+        <h1>The Farm Live 24/7</h1>
+        <p>Follow our hens, rabbits, Balto the dog, and Luna the mare live from Ardea with our AI Commentator.</p>
+      </div>
+
+      <div class="video-wrapper">
+        <iframe
+          src="https://youtube.com"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="ai-box">
+        <h2>🎙️ Live AI Commentary — La Fattoria di Ardea</h2>
+        
+        <div class="controls-row">
+          <button type="button" id="btn-voce" class="btn-voice">🔊 Listen to AI Commentator</button>
+          <button type="button" id="btn-galline" class="btn-snack">🌾 Feed Grains to Hens</button>
+          <button type="button" id="btn-luna" class="btn-snack-horse">🥕 Give Carrots to Luna</button>
+        </div>
+
+        <div id="esito-snack"></div>
+
+        <div id="lista-diario-ai">
+          <p style="color:#a3b19f;">Waiting for the first live audio/video update from the farm camera...</p>
+        </div>
+      </div>
+
+      <div class="cams-grid">
+        <div class="cam-card">
+          <div class="cam-status">🔴 CAM 01 — Henhouse & Ducks</div>
+          <div class="cam-sub">Live 24/7 • Audio & Video AI</div>
+        </div>
+        <div class="cam-card">
+          <div class="cam-status">🟡 CAM 02 — Rabbits & Enclosure</div>
+          <div class="cam-sub">Launching soon</div>
+        </div>
+        <div class="cam-card">
+          <div class="cam-status">🟡 CAM 03 — Luna the Mare & Olives</div>
+          <div class="cam-sub">Launching soon</div>
+        </div>
+        <div class="cam-card">
+          <div class="cam-status">🟡 CAM 04 — Raised Vegetable Beds</div>
+          <div class="cam-sub">Launching soon</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function mostraDashboard() {
+      document.getElementById('login-gate').style.display = 'none';
+      document.getElementById('live-dashboard').style.display = 'block';
+      aggiornaTelecronaca();
+    }
+
+    function verificaCodice() {
+      var val = document.getElementById('codice-accesso').value.trim().toUpperCase();
+      if (val === 'ARDEA2027') {
+        try { localStorage.setItem('agroflix_pass', 'ARDEA2027'); } catch (e) {}
+        mostraDashboard();
+      } else {
+        document.getElementById('errore-codice').style.display = 'block';
+      }
+    }
+
+    document.getElementById('btn-entra').addEventListener('click', verificaCodice);
+
+    try {
+      if (localStorage.getItem('agroflix_pass') === 'ARDEA2027') {
+        mostraDashboard();
+      }
+    } catch (e) {}
+
+    async function aggiornaTelecronaca() {
+      try {
+        var res = await fetch('/api/telecronaca');
+        var lista = await res.json();
+        var box = document.getElementById('lista-diario-ai');
+        if (!box) return;
+
+        if (!lista || lista.length === 0) {
+          box.innerHTML = '<p style="color:#a3b19f;">Waiting for the first live audio/video update from the farm camera...</p>';
+          return;
+        }
+
+        box.innerHTML = lista.map(function(item) {
+          return '<div style="padding: 12px 0; border-bottom: 1px solid #2e3b2b; line-height: 1.55;">' +
+            '<div style="font-size: 0.9rem; margin-bottom: 4px;">' +
+              '<strong style="color: #f4c430;">[' + item.ora + ']</strong> ' +
+              '<span style="color: #a3b19f;">[' + (item.canale || 'Cam 01 - Henhouse & Ducks') + ']</span>' +
+            '</div>' +
+            '<div style="white-space: pre-line; color: #f4f7f2;">' + item.testo + '</div>' +
+          '</div>';
+        }).join('');
+      } catch (e) {
+        console.error('Error loading live feed:', e);
+      }
+    }
+
+    function leggiNotiziario() {
+      var primoBlocco = document.querySelector('#lista-diario-ai div div:last-child');
+      if (!primoBlocco) {
+        alert('No commentary available to read yet.');
+        return;
+      }
+      var righe = primoBlocco.innerText.split('\n');
+      var rigaInglese = (righe[1] || righe[0]).replace('🇬🇧 EN:', '').replace('🇮🇹 IT:', '').trim();
+      var voce = new SpeechSynthesisUtterance(rigaInglese);
+      voce.lang = 'en-GB';
+      voce.rate = 1.0;
+      voce.pitch = 1.05;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(voce);
+    }
+
+    async function daiSnack(animale) {
+      var esito = document.getElementById('esito-snack');
+      esito.innerText = 'Sending command for ' + animale + '...';
+      try {
+        var res = await fetch('/api/eroga-cibo', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ animale: animale })
+        });
+        var dati = await res.json();
+        if (dati.ok) {
+          esito.innerText = 'Success: ' + dati.messaggio;
+        } else {
+          esito.innerText = 'Notice: ' + dati.errore;
+        }
+      } catch (err) {
