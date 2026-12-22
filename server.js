@@ -168,14 +168,30 @@ app.get('/api/ascolta-ora', (req, res) => {
 });
 
 // API per comandare lo Shelly 1 Gen3 (Mangiatoia Automatica)
+let ultimaErogazione = 0;
+const PAUSA_MS = 15000;
+
 app.post('/api/eroga-cibo', async (req, res) => {
-  const { animale } = req.body;
+  const { animale, passCode } = req.body || {};
   if (!process.env.SHELLY_SERVER_URL || !process.env.SHELLY_AUTH_KEY || !process.env.SHELLY_DEVICE_ID) {
     return res.status(400).json({ ok: false, errore: 'Configurazione Shelly non ancora inserita su Render.' });
   }
 
+  if (process.env.LIVE_PASS_CODES) {
+    const validi = process.env.LIVE_PASS_CODES.split(',').map(c => c.trim().toUpperCase()).filter(Boolean);
+    if (!validi.includes(String(passCode || '').trim().toUpperCase())) {
+      return res.status(403).json({ ok: false, errore: 'Pass Live non valido.' });
+    }
+  }
+
+  const ora = Date.now();
+  if (ora - ultimaErogazione < PAUSA_MS) {
+    return res.status(429).json({ ok: false, errore: 'Attendi qualche secondo prima della prossima razione.' });
+  }
+
   try {
-    const risposta = await fetch(`${process.env.SHELLY_SERVER_URL}/device/relay/control`, {
+    const serverUrl = process.env.SHELLY_SERVER_URL.replace(/\/+$/, '');
+    const risposta = await fetch(`${serverUrl}/device/relay/control`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams({
@@ -188,9 +204,10 @@ app.post('/api/eroga-cibo', async (req, res) => {
 
     const dati = await risposta.json();
     if (dati.isok) {
+      ultimaErogazione = ora;
       res.json({ ok: true, messaggio: `Coclea attivata per ${animale || 'gli animali'}!` });
     } else {
-      res.status(500).json({ ok: false, errore: 'Shelly offline o non raggiungibile' });
+      res.status(500).json({ ok: false, errore: 'Shelly offline o non raggiungibile', dati });
     }
   } catch (err) {
     res.status(500).json({ ok: false, errore: err.message });
