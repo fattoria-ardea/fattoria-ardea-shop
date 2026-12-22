@@ -107,22 +107,18 @@
         <p>Segui dal vivo le galline, i conigli, il cane Balto e la cavalla Luna ad Ardea con la nostra Telecronista AI.</p>
       </div>
 
-                                 <div class="video-wrapper">
+      <div class="video-wrapper">
         <iframe
-          src="https://youtube.com/embed/POPzTT_qJCI/?feature=share"
+          src="https://youtube.com"
           title="La Fattoria di Ardea — Diretta H24"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen>
         </iframe>
       </div>
 
-
-
-
-
       <div class="ai-box">
         <h2>🎙️ Telecronaca Live AI — La Fattoria di Ardea</h2>
-        
+
         <div class="controls-row">
           <button type="button" id="btn-voce" class="btn-voice">🔊 Ascolta la Telecronista Live</button>
           <button type="button" id="btn-galline" class="btn-snack">🌾 Dai Granaglie alle Galline</button>
@@ -159,6 +155,8 @@
   </div>
 
   <script>
+    var CODICE_SNACK = 'GALLINA1';
+
     function mostraDashboard() {
       document.getElementById('login-gate').style.display = 'none';
       document.getElementById('live-dashboard').style.display = 'block';
@@ -231,23 +229,9 @@
         var res = await fetch('/api/eroga-cibo', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ animale: animale })
+          body: JSON.stringify({ animale: animale, passCode: CODICE_SNACK })
         });
         var dati = await res.json();
         if (dati.ok) {
           esito.innerText = 'Comando inviato: ' + dati.messaggio;
         } else {
-          esito.innerText = 'Avviso: ' + dati.errore;
-        }
-      
-      } catch (err) {
-        esito.innerText = 'Errore di rete: ' + err.message;
-      }
-    }
-    document.getElementById('btn-voce').addEventListener('click', leggiNotiziario);
-    document.getElementById('btn-galline').addEventListener('click', function() { daiSnack('galline'); });
-    document.getElementById('btn-luna').addEventListener('click', function() { daiSnack('cavalla Luna'); });
-    setInterval(aggiornaTelecronaca, 30000);
-  </script>
-</body>
-</html>
