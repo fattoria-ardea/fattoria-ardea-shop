@@ -153,6 +153,34 @@ Rispondi OBBLIGATORIAMENTE su due righe (prima in italiano e subito sotto la tra
   });
 }
 
+// Trasmissione continua della VIGI verso YouTube Live
+function avviaStreamYouTube() {
+  const rtsp = process.env.RTSP_CAM1 || process.env.RTSP_POLLAIO;
+  const rtmp = process.env.YOUTUBE_RTMP_URL;
+  if (!rtsp || !rtmp) return;
+
+  console.log('Avvio stream VIGI verso YouTube Live...');
+  const proc = execFile(ffmpegPath, [
+    '-rtsp_transport', 'tcp',
+    '-i', rtsp,
+    '-c:v', 'copy',
+    '-c:a', 'aac',
+    '-ar', '44100',
+    '-b:a', '96k',
+    '-f', 'flv',
+    rtmp
+  ], (err) => {
+    if (err) {
+      console.error('Errore stream YouTube:', err.message);
+    }
+  });
+
+  proc.on('close', () => {
+    console.warn('Stream YouTube interrotto, riavvio tra 5 secondi...');
+    setTimeout(avviaStreamYouTube, 5000);
+  });
+}
+
 // API per leggere lo storico dei commenti dal sito
 app.get('/api/telecronaca', (req, res) => {
   res.json(diarioLive);
@@ -244,10 +272,10 @@ async function gestisciErogazioneCibo(req, res) {
 app.post('/api/dai-cibo', gestisciErogazioneCibo);
 app.post('/api/eroga-cibo', gestisciErogazioneCibo);
 
-
 // Primo avvio 10 secondi dopo il deploy, poi ogni 5 minuti esatti (300.000 ms)
 setTimeout(analizzaTelecamera, 10000);
 setInterval(analizzaTelecamera, 5 * 60 * 1000);
+setTimeout(avviaStreamYouTube, 5000);
 
 const PORT = process.env.PORT || 10000;
 app.listen(PORT, () => {
