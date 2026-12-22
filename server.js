@@ -1,5 +1,5 @@
 import express from 'express';
-import { execFile } from 'child_process';
+import { execFile, spawn } from 'child_process';
 import ffmpegPath from 'ffmpeg-static';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import fs from 'fs';
@@ -160,10 +160,14 @@ function avviaStreamYouTube() {
   if (!rtsp || !rtmp) return;
 
   console.log('Avvio stream VIGI verso YouTube Live...');
-  const proc = execFile(ffmpegPath, [
+  const proc = spawn(ffmpegPath, [
+    '-loglevel', 'warning',
     '-rtsp_transport', 'tcp',
     '-i', rtsp,
-        '-vf', 'scale=1280:720',
+    '-map', '0:v:0',
+    '-map', '0:a:0',
+    '-vf', 'scale=1280:720:in_range=pc:out_range=tv',
+    '-color_range', 'tv',
     '-c:v', 'libx264',
     '-preset', 'ultrafast',
     '-tune', 'zerolatency',
@@ -172,20 +176,20 @@ function avviaStreamYouTube() {
     '-maxrate', '2500k',
     '-bufsize', '5000k',
     '-g', '50',
-
     '-c:a', 'aac',
     '-ar', '44100',
-    '-b:a', '96k',
+    '-ac', '2',
+    '-b:a', '128k',
     '-f', 'flv',
     rtmp
-  ], (err) => {
-    if (err) {
-      console.error('Errore stream YouTube:', err.message);
-    }
+  ]);
+
+  proc.stderr.on('data', (chunk) => {
+    console.error('[FFMPEG YT]', chunk.toString().trim());
   });
 
-  proc.on('close', () => {
-    console.warn('Stream YouTube interrotto, riavvio tra 5 secondi...');
+  proc.on('close', (code) => {
+    console.warn(`Stream YouTube chiuso (codice ${code}), riavvio tra 5 secondi...`);
     setTimeout(avviaStreamYouTube, 5000);
   });
 }
