@@ -163,7 +163,16 @@ function avviaStreamYouTube() {
   const proc = execFile(ffmpegPath, [
     '-rtsp_transport', 'tcp',
     '-i', rtsp,
-    '-c:v', 'copy',
+        '-vf', 'scale=1280:720',
+    '-c:v', 'libx264',
+    '-preset', 'ultrafast',
+    '-tune', 'zerolatency',
+    '-pix_fmt', 'yuv420p',
+    '-b:v', '2500k',
+    '-maxrate', '2500k',
+    '-bufsize', '5000k',
+    '-g', '50',
+
     '-c:a', 'aac',
     '-ar', '44100',
     '-b:a', '96k',
