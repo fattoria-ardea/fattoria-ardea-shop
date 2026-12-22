@@ -169,24 +169,48 @@ app.get('/api/ascolta-ora', (req, res) => {
 
 // API per comandare lo Shelly 1 Gen3 (Mangiatoia Automatica)
 let ultimaErogazione = 0;
-const PAUSA_MS = 15000;
+const DURATA_EROGAZIONE_SEC = Number(process.env.FEED_DURATION_SEC || 2);
+const PAUSA_MS = Number(process.env.FEED_COOLDOWN_MS || 60000);
 
-app.post('/api/eroga-cibo', async (req, res) => {
-  const { animale, passCode } = req.body || {};
-  if (!process.env.SHELLY_SERVER_URL || !process.env.SHELLY_AUTH_KEY || !process.env.SHELLY_DEVICE_ID) {
-    return res.status(400).json({ ok: false, errore: 'Configurazione Shelly non ancora inserita su Render.' });
-  }
+async function gestisciErogazioneCibo(req, res) {
+  const body = req.body || {};
+  const animale = body.animale || 'galline';
+  const codiceInserito = String(body.passCode ?? body.codice ?? body.code ?? '')
+    .trim()
+    .toUpperCase();
 
-  if (process.env.LIVE_PASS_CODES) {
-    const validi = process.env.LIVE_PASS_CODES.split(',').map(c => c.trim().toUpperCase()).filter(Boolean);
-    if (!validi.includes(String(passCode || '').trim().toUpperCase())) {
-      return res.status(403).json({ ok: false, errore: 'Pass Live non valido.' });
-    }
+  const listaCodici = process.env.LIVE_PASS_CODES || 'GALLINA1';
+  const validi = listaCodici
+    .split(',')
+    .map(c => c.trim().toUpperCase())
+    .filter(Boolean);
+
+  if (!validi.includes(codiceInserito)) {
+    return res.status(403).json({ ok: false, errore: 'Pass Live non valido.' });
   }
 
   const ora = Date.now();
-  if (ora - ultimaErogazione < PAUSA_MS) {
-    return res.status(429).json({ ok: false, errore: 'Attendi qualche secondo prima della prossima razione.' });
+  const mancantiMs = PAUSA_MS - (ora - ultimaErogazione);
+  if (mancantiMs > 0) {
+    const secondi = Math.ceil(mancantiMs / 1000);
+    return res.status(429).json({
+      ok: false,
+      errore: `Attendi ${secondi} secondi prima della prossima razione.`
+    });
+  }
+
+  const shellyConfigurato =
+    process.env.SHELLY_SERVER_URL &&
+    process.env.SHELLY_AUTH_KEY &&
+    process.env.SHELLY_DEVICE_ID;
+
+  if (!shellyConfigurato || process.env.DEMO_MODE === 'true') {
+    ultimaErogazione = ora;
+    return res.json({
+      ok: true,
+      demo: true,
+      messaggio: `Prova riuscita: coclea simulata per ${DURATA_EROGAZIONE_SEC}s per ${animale} (+10 Punti Fattoria).`
+    });
   }
 
   try {
@@ -198,21 +222,28 @@ app.post('/api/eroga-cibo', async (req, res) => {
         id: process.env.SHELLY_DEVICE_ID,
         auth_key: process.env.SHELLY_AUTH_KEY,
         channel: '0',
-        turn: 'on'
+        turn: 'on',
+        timer: String(DURATA_EROGAZIONE_SEC)
       })
     });
 
     const dati = await risposta.json();
     if (dati.isok) {
       ultimaErogazione = ora;
-      res.json({ ok: true, messaggio: `Coclea attivata per ${animale || 'gli animali'}!` });
-    } else {
-      res.status(500).json({ ok: false, errore: 'Shelly offline o non raggiungibile', dati });
+      return res.json({
+        ok: true,
+        messaggio: `Coclea attivata per ${DURATA_EROGAZIONE_SEC} secondi per ${animale}!`
+      });
     }
+    return res.status(500).json({ ok: false, errore: 'Shelly offline o non raggiungibile', dati });
   } catch (err) {
-    res.status(500).json({ ok: false, errore: err.message });
+    return res.status(500).json({ ok: false, errore: err.message });
   }
-});
+}
+
+app.post('/api/dai-cibo', gestisciErogazioneCibo);
+app.post('/api/eroga-cibo', gestisciErogazioneCibo);
+
 
 // Primo avvio 10 secondi dopo il deploy, poi ogni 5 minuti esatti (300.000 ms)
 setTimeout(analizzaTelecamera, 10000);
