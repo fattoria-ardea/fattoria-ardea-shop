@@ -1,3 +1,4 @@
+import dns from 'dns/promises';
 import express from 'express';
 import { execFile, spawn } from 'child_process';
 import ffmpegPath from 'ffmpeg-static';
@@ -154,13 +155,22 @@ Rispondi OBBLIGATORIAMENTE su due righe (prima in italiano e subito sotto la tra
 }
 
 // Trasmissione continua della VIGI verso YouTube Live
-function avviaStreamYouTube() {
+async function avviaStreamYouTube() {
   const rtspBase = process.env.RTSP_CAM1 || process.env.RTSP_POLLAIO;
-  const rtmp = process.env.YOUTUBE_RTMP_URL;
-  if (!rtspBase || !rtmp) return;
+  const rtmpOriginale = process.env.YOUTUBE_RTMP_URL;
+  if (!rtspBase || !rtmpOriginale) return;
 
-  // Usa stream2 (substream leggero della VIGI) per non saturare la RAM di Render
   const rtsp = rtspBase.replace(/\/stream1(\b|$)/, '/stream2$1');
+  let rtmpTarget = rtmpOriginale;
+
+  try {
+    const parsed = new URL(rtmpOriginale);
+    const { address } = await dns.lookup(parsed.hostname, { family: 4 });
+    parsed.hostname = address;
+    rtmpTarget = parsed.toString();
+  } catch (e) {
+    console.error('Errore DNS YouTube RTMP:', e.message);
+  }
 
   console.log('Avvio stream VIGI (stream2) verso YouTube Live...');
   const proc = spawn(ffmpegPath, [
@@ -186,7 +196,7 @@ function avviaStreamYouTube() {
     '-ac', '2',
     '-b:a', '96k',
     '-f', 'flv',
-    rtmp
+    rtmpTarget
   ]);
 
   proc.stderr.on('data', (chunk) => {
@@ -194,8 +204,8 @@ function avviaStreamYouTube() {
   });
 
   proc.on('close', (code, signal) => {
-    console.warn(`Stream YouTube chiuso (codice ${code}, segnale ${signal}), riavvio tra 10 secondi...`);
-    setTimeout(avviaStreamYouTube, 25000);
+    console.warn(`Stream YouTube chiuso (codice ${code}, segnale ${signal}), riavvio tra 15 secondi...`);
+    setTimeout(avviaStreamYouTube, 15000);
   });
 }
 
