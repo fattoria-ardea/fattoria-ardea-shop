@@ -17,7 +17,6 @@ app.use(express.static(__dirname));
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 const FILE_STORICO = path.join(__dirname, 'storico_ai.json');
 
-// Carica lo storico dei commenti salvati (così non si perdono al riavvio)
 let diarioLive = [];
 if (fs.existsSync(FILE_STORICO)) {
   try {
@@ -45,7 +44,6 @@ function caricaFileBase64(percorso, mimeType) {
   };
 }
 
-// Configurazione Multi-Telecamera (fino a 4 telecamere)
 const telecamere = [
   { nome: 'Cam 01 - Pollaio & Papere', url: process.env.RTSP_CAM1 || process.env.RTSP_POLLAIO },
   { nome: 'Cam 02 - Conigli & Recinto', url: process.env.RTSP_CAM2 },
@@ -79,7 +77,6 @@ async function analizzaTelecamera() {
 
   const clipPath = '/tmp/clip_vigi.mp4';
 
-  // Cattura 12 secondi di audio e video dal flusso RTSP
   execFile(ffmpegPath, [
     '-rtsp_transport', 'tcp',
     '-i', cam.url,
@@ -154,7 +151,6 @@ Rispondi OBBLIGATORIAMENTE su due righe (prima in italiano e subito sotto la tra
   });
 }
 
-// Trasmissione continua della VIGI verso YouTube Live
 async function avviaStreamYouTube() {
   const rtspBase = process.env.RTSP_CAM1 || process.env.RTSP_POLLAIO;
   const rtmpOriginale = process.env.YOUTUBE_RTMP_URL;
@@ -173,36 +169,35 @@ async function avviaStreamYouTube() {
   }
 
   console.log('Avvio stream VIGI (stream2) verso YouTube Live...');
-    const proc = spawn(ffmpegPath, [
+  const proc = spawn(ffmpegPath, [
     '-loglevel', 'warning',
     '-threads', '1',
     '-rtsp_transport', 'tcp',
     '-i', rtsp,
     '-map', '0:v:0',
     '-map', '0:a:0?',
-    '-vf', 'scale=640:360:in_range=pc:out_range=tv',
-    '-r', '15',
+    '-vf', 'scale=854:480:in_range=pc:out_range=tv',
+    '-r', '20',
     '-color_range', 'tv',
     '-c:v', 'libx264',
     '-preset', 'ultrafast',
     '-tune', 'zerolatency',
     '-threads', '1',
     '-pix_fmt', 'yuv420p',
-    '-b:v', '600k',
-    '-minrate', '600k',
-    '-maxrate', '600k',
-    '-bufsize', '1200k',
+    '-b:v', '1200k',
+    '-minrate', '1200k',
+    '-maxrate', '1200k',
+    '-bufsize', '2400k',
     '-nal-hrd', 'cbr',
-    '-g', '30',
-    '-keyint_min', '30',
+    '-g', '40',
+    '-keyint_min', '40',
     '-c:a', 'aac',
     '-ar', '44100',
     '-ac', '2',
-    '-b:a', '64k',
+    '-b:a', '96k',
     '-f', 'flv',
     rtmpTarget
   ]);
-
 
   proc.stderr.on('data', (chunk) => {
     console.error('[FFMPEG YT]', chunk.toString().trim());
@@ -214,12 +209,10 @@ async function avviaStreamYouTube() {
   });
 }
 
-// API per leggere lo storico dei commenti dal sito
 app.get('/api/telecronaca', (req, res) => {
   res.json(diarioLive);
 });
 
-// API per forzare subito l'ascolto/commento
 app.get('/api/ascolta-ora', (req, res) => {
   if (process.env.FATTORIA_SECRET && req.query.secret !== process.env.FATTORIA_SECRET) {
     return res.status(403).json({ ok: false, errore: 'Password secret non valida' });
@@ -228,7 +221,6 @@ app.get('/api/ascolta-ora', (req, res) => {
   res.json({ ok: true, messaggio: 'Analisi audio/video avviata! Ricarica tra 15 secondi.' });
 });
 
-// API per comandare lo Shelly 1 Gen3 (Mangiatoia Automatica)
 let ultimaErogazione = 0;
 const DURATA_EROGAZIONE_SEC = Number(process.env.FEED_DURATION_SEC || 2);
 const PAUSA_MS = Number(process.env.FEED_COOLDOWN_MS || 60000);
@@ -305,12 +297,11 @@ async function gestisciErogazioneCibo(req, res) {
 app.post('/api/dai-cibo', gestisciErogazioneCibo);
 app.post('/api/eroga-cibo', gestisciErogazioneCibo);
 
-// Primo avvio 10 secondi dopo il deploy, poi ogni 5 minuti esatti (300.000 ms)
 setTimeout(analizzaTelecamera, 10000);
 setInterval(analizzaTelecamera, 5 * 60 * 1000);
-setTimeout(avviaStreamYouTube, 5000);
+setTimeout(avviaStreamYouTube, 25000);
 
 const PORT = process.env.PORT || 10000;
 app.listen(PORT, () => {
-  console.log(`Server Multi-Cam Audio/Video AI attivo sulla porta ${PORT}`);
+console.log(`Server Multi-Cam Audio/Video AI attivo sulla porta ${PORT}`);
 });
