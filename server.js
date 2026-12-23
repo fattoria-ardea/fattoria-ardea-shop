@@ -155,31 +155,36 @@ Rispondi OBBLIGATORIAMENTE su due righe (prima in italiano e subito sotto la tra
 
 // Trasmissione continua della VIGI verso YouTube Live
 function avviaStreamYouTube() {
-  const rtsp = process.env.RTSP_CAM1 || process.env.RTSP_POLLAIO;
+  const rtspBase = process.env.RTSP_CAM1 || process.env.RTSP_POLLAIO;
   const rtmp = process.env.YOUTUBE_RTMP_URL;
-  if (!rtsp || !rtmp) return;
+  if (!rtspBase || !rtmp) return;
 
-  console.log('Avvio stream VIGI verso YouTube Live...');
+  // Usa stream2 (substream leggero della VIGI) per non saturare la RAM di Render
+  const rtsp = rtspBase.replace(/\/stream1(\b|$)/, '/stream2$1');
+
+  console.log('Avvio stream VIGI (stream2) verso YouTube Live...');
   const proc = spawn(ffmpegPath, [
     '-loglevel', 'warning',
+    '-threads', '1',
     '-rtsp_transport', 'tcp',
     '-i', rtsp,
     '-map', '0:v:0',
-    '-map', '0:a:0',
-    '-vf', 'scale=1280:720:in_range=pc:out_range=tv',
+    '-map', '0:a:0?',
+    '-vf', 'scale=854:480:in_range=pc:out_range=tv',
     '-color_range', 'tv',
     '-c:v', 'libx264',
     '-preset', 'ultrafast',
     '-tune', 'zerolatency',
+    '-threads', '1',
     '-pix_fmt', 'yuv420p',
-    '-b:v', '2500k',
-    '-maxrate', '2500k',
-    '-bufsize', '5000k',
+    '-b:v', '1000k',
+    '-maxrate', '1000k',
+    '-bufsize', '1500k',
     '-g', '50',
     '-c:a', 'aac',
     '-ar', '44100',
     '-ac', '2',
-    '-b:a', '128k',
+    '-b:a', '96k',
     '-f', 'flv',
     rtmp
   ]);
@@ -188,9 +193,9 @@ function avviaStreamYouTube() {
     console.error('[FFMPEG YT]', chunk.toString().trim());
   });
 
-  proc.on('close', (code) => {
-    console.warn(`Stream YouTube chiuso (codice ${code}), riavvio tra 5 secondi...`);
-    setTimeout(avviaStreamYouTube, 5000);
+  proc.on('close', (code, signal) => {
+    console.warn(`Stream YouTube chiuso (codice ${code}, segnale ${signal}), riavvio tra 10 secondi...`);
+    setTimeout(avviaStreamYouTube, 10000);
   });
 }
 
