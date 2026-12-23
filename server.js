@@ -195,7 +195,7 @@ function avviaStreamYouTube() {
 
   proc.on('close', (code, signal) => {
     console.warn(`Stream YouTube chiuso (codice ${code}, segnale ${signal}), riavvio tra 10 secondi...`);
-    setTimeout(avviaStreamYouTube, 10000);
+    setTimeout(avviaStreamYouTube, 25000);
   });
 }
 
