@@ -1,282 +1,52 @@
-<!DOCTYPE html>
-<html lang="it">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#2D5A27">
-<title>La Fattoria di Ardea — Orti Live, Adozioni, Bottega & Fattoria Didattica</title>
-<style>
-  :root {
-    --verde: #2D5A27;
-    --verde-scuro: #1e3f1a;
-    --ocra: #D4A359;
-    --terracotta: #B85D3B;
-    --crema: #FAF7F2;
-    --testo: #1f241e;
-  }
-  * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
-  body { margin: 0; background: var(--crema); color: var(--testo); line-height: 1.5; }
-  header {
-    background: var(--verde); color: #fff; padding: 12px 18px;
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-    position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.18);
-  }
-  .logo-area { font-weight: 800; font-size: 1.2rem; cursor: pointer; }
-  .header-right { display: flex; gap: 8px; align-items: center; }
-  .lang-btn {
-    background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.4);
-    padding: 5px 10px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.85rem;
-  }
-  .lang-btn.active { background: var(--ocra); color: #111; border-color: var(--ocra); }
-  .cart-btn {
-    background: var(--terracotta); color: #fff; border: none; padding: 7px 13px;
-    border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.9rem;
-  }
-  .hero { max-width: 1120px; margin: 18px auto; padding: 0 14px; }
-  .hero-card {
-    background: #fff; border-radius: 16px; overflow: hidden;
-    box-shadow: 0 6px 24px rgba(45,90,39,0.12); border: 2px solid var(--ocra);
-  }
-  .hero-img { width: 100%; max-height: 360px; object-fit: cover; display: block; }
-  .hero-body { padding: 18px; text-align: center; }
-  .hero-body h1 { color: var(--verde); margin: 0 0 8px 0; font-size: 1.55rem; }
-  .hero-body p { max-width: 800px; margin: 0 auto 16px auto; font-size: 0.96rem; color: #3a4238; }
-  .nav-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
-  .nav-pill {
-    padding: 12px 10px; border-radius: 10px; border: 2px solid var(--verde);
-    background: var(--crema); color: var(--verde); font-weight: 800; font-size: 0.9rem;
-    cursor: pointer; text-align: center; transition: 0.15s;
-  }
-  .nav-pill.active, .nav-pill:hover { background: var(--verde); color: #fff; }
-  .nav-pill.terra { border-color: var(--terracotta); color: var(--terracotta); }
-  .nav-pill.terra.active, .nav-pill.terra:hover { background: var(--terracotta); color: #fff; }
-  .container { max-width: 1120px; margin: 0 auto 40px auto; padding: 0 14px; }
-  .section-box { display: none; }
-  .section-box.active { display: block; }
-  .sec-header {
-    background: var(--verde); color: #fff; padding: 15px 18px; border-radius: 12px; margin-bottom: 16px;
-    border-left: 6px solid var(--ocra);
-  }
-  .sec-header.terra { background: var(--terracotta); }
-  .sec-header h2 { margin: 0 0 4px 0; font-size: 1.3rem; }
-  .sec-header p { margin: 0; font-size: 0.92rem; opacity: 0.95; }
-  .orti-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 9px; margin-bottom: 18px; }
-  .orto-slot {
-    background: #fff; border: 2px solid var(--verde); border-radius: 10px; padding: 9px 6px;
-    text-align: center; cursor: pointer; font-weight: bold;
-  }
-  .orto-slot.selected { background: var(--ocra); border-color: #9a7029; color: #111; }
-  .orto-slot small { display: block; font-size: 0.75rem; color: var(--verde); margin-top: 2px; }
-  .orto-slot.selected small { color: #111; }
-  .veg-box { background: #fff; border: 1.5px solid var(--ocra); border-radius: 12px; padding: 16px; margin-bottom: 18px; }
-  .veg-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px 0; }
-  .veg-chip {
-    background: var(--crema); border: 1.5px solid var(--verde); padding: 6px 11px;
-    border-radius: 20px; font-size: 0.86rem; font-weight: 600; cursor: pointer;
-  }
-  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 15px; margin-bottom: 20px; }
-  .card {
-    background: #fff; border-radius: 12px; padding: 15px; border: 1.5px solid #e2dcd0;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between;
-  }
-  .card h3 { color: var(--verde); margin: 0 0 6px 0; font-size: 1.06rem; }
-  .price-tag {
-    display: inline-block; background: var(--ocra); color: #111; font-weight: 800;
-    padding: 3px 9px; border-radius: 6px; font-size: 0.88rem; margin-bottom: 8px;
-  }
-  .input-field {
-    width: 100%; padding: 9px 11px; border: 1.5px solid #ccc; border-radius: 8px;
-    margin: 5px 0 10px 0; font-size: 0.94rem;
-  }
-  .btn-action {
-    width: 100%; padding: 10px; border: none; border-radius: 8px; font-weight: bold;
-    cursor: pointer; font-size: 0.94rem; background: var(--verde); color: #fff;
-  }
-  .btn-action.terra { background: var(--terracotta); }
-  .live-panel { background: #fff; border: 2px solid var(--verde); border-radius: 12px; padding: 16px; margin-bottom: 18px; }
-  .live-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: center; }
-  .cam-box {
-    background: #141c13; color: #fff; border-radius: 10px; padding: 10px; text-align: center;
-    min-height: 200px; display: flex; flex-direction: column; justify-content: center; align-items: center;
-    border: 2px solid var(--ocra); overflow: hidden;
-  }
-  .video-wrap {
-    position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px;
-  }
-  .video-wrap iframe {
-    position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;
-  }
-  .live-badge { background: #dc2626; color: #fff; padding: 3px 9px; border-radius: 20px; font-size: 0.76rem; font-weight: bold; margin-bottom: 8px; }
-  .modal-bg {
-    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 200;
-    justify-content: center; align-items: center; padding: 14px;
-  }
-  .modal-bg.open { display: flex; }
-  .modal-box {
-    background: #fff; border-radius: 14px; max-width: 480px; width: 100%; padding: 20px;
-    border: 2px solid var(--verde); max-height: 88vh; overflow-y: auto;
-  }
-  .cart-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #eee; gap: 8px; }
-  footer { background: var(--verde-scuro); color: #e6ece5; text-align: center; padding: 18px; font-size: 0.88rem; }
-</style>
-</head>
-<body>
-
-<header>
-  <div class="logo-area" onclick="apriSezione('orti')">🌿 LA FATTORIA DI ARDEA</div>
-  <div class="header-right">
-    <button class="lang-btn active" id="btn-it" onclick="setLang('it')">🇮🇹 IT</button>
-    <button class="lang-btn" id="btn-en" onclick="setLang('en')">🇬🇧 EN</button>
-    <button class="cart-btn" onclick="apriCarrello()">🛒 Carrello (<span id="cart-count">0</span>)</button>
-  </div>
-</header>
-
-<div class="hero">
-  <div class="hero-card">
-    <img src="/fattoria-hero.png" alt="La Fattoria di Ardea" class="hero-img" onerror="this.style.display='none'">
-    <div class="hero-body">
-      <h1 data-it="Vivi la Tua Campagna Romana Dal Vivo, Ovunque Tu Sia" data-en="Experience Your Real Italian Countryside Live">
-        Vivi la Tua Campagna Romana Dal Vivo, Ovunque Tu Sia
-      </h1>
-      <p data-it="Affitta il tuo Orto Rialzato con irrigazione Live, adotta una gallina, soggiorna nei nostri Glamping, noleggia una E-Bike, acquista i prodotti della Bottega Agricola o prenota la Fattoria Didattica ad Ardea (RM)."
-         data-en="Rent your Raised Organic Garden with Live watering, adopt a hen, stay in our Glamping tents, rent an E-Bike, shop our Farm Store, or book Educational Farm visits in Ardea (Rome).">
-        Affitta il tuo Orto Rialzato con irrigazione Live, adotta una gallina, soggiorna nei nostri Glamping, noleggia una E-Bike, acquista i prodotti della Bottega Agricola o prenota la Fattoria Didattica ad Ardea (RM).
-      </p>
-      <div class="nav-grid">
-        <button class="nav-pill active" id="nav-orti" onclick="apriSezione('orti')">🌱 Affitta un Orto (25 Cassoni)</button>
-        <button class="nav-pill" id="nav-adotta" onclick="apriSezione('adotta')">🐔 Adotta &amp; Gioca Live</button>
-        <button class="nav-pill" id="nav-esperienze" onclick="apriSezione('esperienze')">⛺ Camere, Glamping &amp; E-Bike</button>
-        <button class="nav-pill" id="nav-bottega" onclick="apriSezione('bottega')">🧺 Bottega &amp; Prezzi</button>
-        <button class="nav-pill" id="nav-didattica" onclick="apriSezione('didattica')">🚜 Fattoria Didattica</button>
-        <button class="nav-pill terra" id="nav-cippato" onclick="apriSezione('cippato')">🪵 Cippato, Legna &amp; Rimessaggio</button>
-      </div>
-    </div>
-  </div>
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>Fattoria Ardea</title>
+<style>body{margin:0;font-family:sans-serif;background:#FAF7F2}header{background:#2D5A27;color:#fff;padding:12px}.btn{background:#2D5A27;color:#fff;border:0;padding:8px 12px;border-radius:6px;cursor:pointer}.box{background:#fff;padding:14px;margin:12px;border-radius:10px}</style></head>
+<body><header><b>Fattoria Ardea</b></header>
+<div id="tab-main" class="box"><h3>Orti, Adozioni, Glamping, E-Bike, Bottega & Bosco</h3><button class="btn" onclick="addCart('Servizio',25)">Prenota Ora</button></div>
+<!-- SEZIONE AGROFLIX H24 & FOOTER -->
+<div class="box" style="background:#182617;color:#FAF7F2;text-align:center;">
+  <h3 style="color:#D4A359;margin-top:0;">● AgroFlix — La Fattoria in Diretta H24 (4,90 € / mese)</h3>
+  <button class="btn" onclick="prenotaWA('Vorrei attivare AgroFlix H24 a 4,90 €/mese')">Attiva su WhatsApp</button>
 </div>
 
-<!-- SEZIONE FOTO REALE ORTO RIALZATO -->
-<div style="background: #182117; border: 1px solid #2e3b2b; border-radius: 16px; overflow: hidden; margin: 28px auto; max-width: 820px; box-shadow: 0 8px 24px rgba(0,0,0,0.35);">
-  <img 
-    src="IMG_20261220_102603737.jpg" 
-    alt="Orto rialzato in legno con metodo Square Foot Gardening a La Fattoria di Ardea" 
-    style="width: 100%; max-height: 460px; object-fit: cover; display: block;" 
-    onerror="this.style.display='none'"
-  />
-  <div style="padding: 20px;">
-    <span style="display: inline-block; background: #2e8b57; color: #fff; font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; margin-bottom: 8px;">
-      🌱 DAL VIVO DALLA CAMPAGNA ROMANA
-    </span>
-    <h3 style="color: #f4c430; font-size: 1.3rem; margin-bottom: 8px;">
-      I Nostri Orti Rialzati (Square Foot Gardening)
-    </h3>
-    <p style="color: #c4d1c0; font-size: 0.95rem; line-height: 1.6;">
-      prezzo: 25
-    });
-    aggiornaBadgeCarrello();
-    alert(`Orto #${numStr} aggiunto al carrello!`);
-  }
+<footer style="background:#1e3f1a;color:#fff;text-align:center;padding:14px;font-size:14px;">
+  La Fattoria di Ardea — Via del Rio Torto 15, Ardea (RM) | WhatsApp: 347 126 4163
+</footer>
 
-  function aggiungiAdozione(titolo, prezzo, inputId) {
-    const nomeTag = document.getElementById(inputId).value.trim() || 'Da scegliere';
-    carrello.push({
-      nome: `${titolo} (Targhetta: "${nomeTag}")`,
-      prezzo: prezzo
-    });
-    aggiornaBadgeCarrello();
-    alert(`${titolo} aggiunto al carrello!`);
-  }
+<script>
+  const NUM_WA = '393471264163';
+  let carrello = [];
 
-  function aggiungiProdotto(nome, prezzo) {
-    carrello.push({ nome: nome, prezzo: prezzo });
-    aggiornaBadgeCarrello();
-    alert(`${nome} aggiunto al carrello!`);
-  }
-
-  function apriCarrello() {
-    const box = document.getElementById('cart-items');
-    const totalEl = document.getElementById('cart-total');
-    if (carrello.length === 0) {
-      box.innerHTML = '<p style="color:#666;">Il carrello è ancora vuoto. Seleziona un orto, un\'adozione o un prodotto!</p>';
-      totalEl.textContent = '0,00';
-    } else {
-      let html = '<ul style="padding-left:18px;margin:0;">';
-      let totale = 0;
-      carrello.forEach((item, idx) => {
-        totale += item.prezzo;
-        html += `<li style="margin-bottom:6px;">${item.nome} — <strong>${item.prezzo.toFixed(2).replace('.', ',')} €</strong> <button onclick="rimuoviDalCarrello(${idx})" style="color:#b85d3b;border:none;background:none;cursor:pointer;font-weight:bold;">[✕]</button></li>`;
-      });
-      html += '</ul>';
-      box.innerHTML = html;
-      totalEl.textContent = totale.toFixed(2).replace('.', ',');
+  function addCart(nome, prezzo) {
+    carrello.push({ nome, prezzo });
+    const tot = carrello.reduce((s, item) => s + item.prezzo, 0);
+    if (confirm(`${nome} (${prezzo} €) aggiunto!\nTotale carrello: ${tot.toFixed(2)} €.\nVuoi inviare subito la prenotazione su WhatsApp?`)) {
+      inviaCarrelloWA();
     }
-    document.getElementById('cart-modal').classList.add('open');
   }
 
-  function rimuoviDalCarrello(index) {
-    carrello.splice(index, 1);
-    aggiornaBadgeCarrello();
-    apriCarrello();
+  function inviaCarrelloWA() {
+    let testo = 'Ciao La Fattoria di Ardea! Vorrei prenotare:\n';
+    let tot = 0;
+    carrello.forEach((el, i) => {
+      tot += el.prezzo;
+      testo += `${i + 1}. ${el.nome} (${el.prezzo.toFixed(2)} €)\n`;
+    });
+    testo += `\nTotale stimato: ${tot.toFixed(2)} €`;
+    window.open('https://wa.me' + NUM_WA + '?text=' + encodeURIComponent(testo), '_blank');
   }
 
-  function chiudiCarrello() {
-    document.getElementById('cart-modal').classList.remove('open');
+  function prenotaWA(messaggio) {
+    const testo = 'Ciao La Fattoria di Ardea! ' + messaggio;
+    window.open('https://wa.me' + NUM_WA + '?text=' + encodeURIComponent(testo), '_blank');
   }
 
-  function inviaOrdineWhatsApp() {
-    if (carrello.length === 0) {
-      alert('Aggiungi prima almeno un servizio o prodotto al carrello.');
+  function azioneLive(codiceInput, messaggioOk) {
+    const val = document.getElementById(codiceInput).value.trim().toUpperCase();
+    if (val !== 'ARDEA2027') {
+      alert('Codice non valido. Usa ARDEA2027 oppure richiedi un Pass Live (2,00 €) su WhatsApp.');
       return;
     }
-    const nome = document.getElementById('cliente-nome').value.trim() || 'Non indicato';
-    const zona = document.getElementById('cliente-zona').value.trim() || 'Ritiro in Fattoria';
-    let totale = 0;
-    let elenco = '';
-    carrello.forEach((item, i) => {
-      totale += item.prezzo;
-      elenco += `\n${i + 1}. ${item.nome} (${item.prezzo.toFixed(2)} €)`;
-    });
-
-    const msg = `Ciao La Fattoria di Ardea! 🌿\nVorrei prenotare:\n${elenco}\n\nTotale stimato: ${totale.toFixed(2)} €\nNome: ${nome}\nConsegna/Ritiro: ${zona}`;
-    window.open(`https://wa.me{WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`, '_blank');
-  }
-
-  function prenotaWhatsAppDiretto(testo) {
-    const msg = `Ciao La Fattoria di Ardea! 🌿\n${testo}`;
-    window.open(`https://wa.me{WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`, '_blank');
-  }
-
-  function prenotaWhatsAppCampo(servizio, inputId) {
-    const dettagli = document.getElementById(inputId).value.trim() || 'Nessun dettaglio aggiuntivo';
-    const msg = `Ciao La Fattoria di Ardea! 🌿\nRichiesta per: ${servizio}\nDettagli: ${dettagli}`;
-    window.open(`https://wa.me{WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`, '_blank');
-  }
-
-  function annaffiaOrtoLive() {
-    const codice = document.getElementById('codice-orto').value.trim().toUpperCase();
-    const stato = document.getElementById('stato-irrigazione');
-    if (codice !== 'ARDEA2027') {
-      stato.style.color = '#B85D3B';
-      stato.textContent = '❌ Codice non valido. Usa il codice anteprima ARDEA2027 o richiedi un Pass Live (2,00 €).';
-      return;
-    }
-    stato.style.color = '#2D5A27';
-    stato.textContent = '💧 Elettrovalvola Shelly attivata! Irrigazione dell\'Orto #01 in corso per 30 secondi...';
-    const puntiEl = document.getElementById('punti-val');
-    puntiEl.textContent = parseInt(puntiEl.textContent, 10) + 10;
-  }
-
-  function daiCiboLive() {
-    const codice = document.getElementById('codice-cibo').value.trim().toUpperCase();
-    const stato = document.getElementById('stato-cibo');
-    if (codice !== 'ARDEA2027') {
-      stato.style.color = '#B85D3B';
-      stato.textContent = '❌ Codice non valido. Usa il codice anteprima ARDEA2027 o richiedi un Pass Live (2,00 €).';
-      return;
-    }
-    stato.style.color = '#2D5A27';
-    stato.textContent = '🌾 Razione di granaglie bio erogata alle galline! Hai guadagnato +10 Punti Fattoria.';
-    const puntiEl = document.getElementById('punti-val');
-    if (puntiEl) puntiEl.textContent = parseInt(puntiEl.textContent, 10) + 10;
+    alert(messaggioOk);
   }
 </script>
 </body>
