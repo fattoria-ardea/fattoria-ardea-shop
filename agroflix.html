@@ -7,70 +7,32 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
     body { background-color: #121811; color: #f4f7f2; line-height: 1.6; }
-    header {
-      background: #182117; border-bottom: 1px solid #2e3b2b; padding: 14px 20px;
-      display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100;
-    }
+    header { background: #182117; border-bottom: 1px solid #2e3b2b; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
     .logo { font-weight: 800; font-size: 1.15rem; color: #f4c430; letter-spacing: 0.5px; text-decoration: none; }
     .nav-right { display: flex; gap: 10px; align-items: center; }
-    .btn-lang, .btn-back {
-      background: #233021; color: #f4f7f2; border: 1px solid #3c4f38; padding: 6px 12px;
-      border-radius: 8px; text-decoration: none; font-size: 0.85rem; font-weight: 600;
-    }
+    .btn-lang, .btn-back { background: #233021; color: #f4f7f2; border: 1px solid #3c4f38; padding: 6px 12px; border-radius: 8px; text-decoration: none; font-size: 0.85rem; font-weight: 600; }
     .container { max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
-    #login-gate {
-      background: #182117; border: 1px solid #2e3b2b; border-radius: 16px; padding: 32px 20px;
-      text-align: center; max-width: 480px; margin: 30px auto;
-    }
+    #login-gate { background: #182117; border: 1px solid #2e3b2b; border-radius: 16px; padding: 32px 20px; text-align: center; max-width: 480px; margin: 30px auto; }
     #login-gate h1 { color: #f4c430; font-size: 1.6rem; margin-bottom: 10px; }
     #login-gate p { color: #c4d1c0; font-size: 0.95rem; margin-bottom: 20px; }
-    .input-code {
-      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #3c4f38;
-      background: #121811; color: #fff; font-size: 1rem; text-align: center; text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-    .btn-enter {
-      width: 100%; padding: 13px; border-radius: 10px; border: none; background: #2e8b57;
-      color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer;
-    }
+    .input-code { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #3c4f38; background: #121811; color: #fff; font-size: 1rem; text-align: center; text-transform: uppercase; margin-bottom: 12px; }
+    .btn-enter { width: 100%; padding: 13px; border-radius: 10px; border: none; background: #2e8b57; color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; }
     #live-dashboard { display: none; }
     .hero-live { margin-bottom: 20px; }
-    .badge-live {
-      display: inline-block; background: #d93829; color: #fff; font-weight: 700; font-size: 0.78rem;
-      padding: 4px 10px; border-radius: 20px; margin-bottom: 8px; letter-spacing: 0.5px;
-    }
+    .badge-live { display: inline-block; background: #d93829; color: #fff; font-weight: 700; font-size: 0.78rem; padding: 4px 10px; border-radius: 20px; margin-bottom: 8px; letter-spacing: 0.5px; }
     .hero-live h1 { font-size: 1.55rem; color: #fff; margin-bottom: 6px; }
     .hero-live p { color: #b8c7b4; font-size: 0.95rem; }
-    .video-wrapper {
-      position: relative; width: 100%; padding-bottom: 56.25%; border-radius: 14px;
-      overflow: hidden; background: #000; border: 1px solid #2e3b2b; margin-bottom: 22px;
-    }
-    .video-wrapper iframe {
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;
-    }
-    .ai-box {
-      background: #182117; border: 1px solid #2e3b2b; border-left: 5px solid #38b000;
-      border-radius: 14px; padding: 18px; margin-bottom: 24px;
-    }
+    .video-wrapper { position: relative; width: 100%; padding-bottom: 56.25%; border-radius: 14px; overflow: hidden; background: #000; border: 1px solid #2e3b2b; margin-bottom: 22px; }
+    .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    .ai-box { background: #182117; border: 1px solid #2e3b2b; border-left: 5px solid #38b000; border-radius: 14px; padding: 18px; margin-bottom: 24px; }
     .ai-box h2 { font-size: 1.15rem; color: #a7e88a; margin-bottom: 14px; }
     .controls-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-    .btn-voice {
-      background: #2e8b57; color: #fff; border: none; padding: 10px 16px; border-radius: 10px;
-      font-weight: 700; font-size: 0.9rem; cursor: pointer;
-    }
-    .btn-snack {
-      background: #f49d1a; color: #121811; border: none; padding: 10px 16px; border-radius: 10px;
-      font-weight: 700; font-size: 0.9rem; cursor: pointer;
-    }
-    .btn-snack-horse {
-      background: #e07a5f; color: #fff; border: none; padding: 10px 16px; border-radius: 10px;
-      font-weight: 700; font-size: 0.9rem; cursor: pointer;
-    }
+    .btn-voice { background: #2e8b57; color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+    .btn-snack { background: #f49d1a; color: #121811; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+    .btn-snack-horse { background: #e07a5f; color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
     #esito-snack { font-size: 0.88rem; color: #f4c430; margin-bottom: 10px; font-weight: 600; }
     .cams-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-    .cam-card {
-      background: #182117; border: 1px solid #2e3b2b; border-radius: 12px; padding: 16px; text-align: center;
-    }
+    .cam-card { background: #182117; border: 1px solid #2e3b2b; border-radius: 12px; padding: 16px; text-align: center; }
     .cam-status { font-weight: 700; font-size: 0.92rem; color: #f4f7f2; margin-bottom: 4px; }
     .cam-sub { font-size: 0.82rem; color: #95a690; }
   </style>
@@ -86,12 +48,10 @@
   <div class="container">
     <div id="login-gate">
       <h1>🌿 AgroFlix Live H24</h1>
-      <p>Segui in diretta dalla campagna romana di Ardea le nostre galline, i conigli, il cane Balto e la cavalla Luna con la 
-nostra Telecronista AI.</p>
+      <p>Segui in diretta dalla campagna romana di Ardea le nostre galline, i conigli, il cane Balto e la cavalla Luna con la nostra Telecronista AI.</p>
       <input type="text" id="codice-accesso" class="input-code" value="ARDEA2027" placeholder="Inserisci codice ARDEA2027" />
       <button type="button" id="btn-entra" class="btn-enter">Entra nella Diretta Live</button>
-      <p id="errore-codice" style="color:#ff6b6b; font-size:0.85rem; margin-top:10px; display:none;">Codice non valido. Usa il 
-codice anteprima gratuito ARDEA2027.</p>
+      <p id="errore-codice" style="color:#ff6b6b; font-size:0.85rem; margin-top:10px; display:none;">Codice non valido. Usa il codice anteprima gratuito ARDEA2027.</p>
     </div>
     <div id="live-dashboard">
       <div class="hero-live">
@@ -100,12 +60,7 @@ codice anteprima gratuito ARDEA2027.</p>
         <p>Segui dal vivo le galline, i conigli, il cane Balto e la cavalla Luna ad Ardea con la nostra Telecronista AI.</p>
       </div>
       <div class="video-wrapper">
-        <iframe
-          id="iframe-live"
-          title="La Fattoria di Ardea — Diretta H24"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen>
-        </iframe>
+        <iframe id="iframe-live" title="La Fattoria di Ardea — Diretta H24" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       </div>
       <div class="ai-box">
         <h2>🎙️ Telecronaca Live AI — La Fattoria di Ardea</h2>
@@ -120,22 +75,10 @@ codice anteprima gratuito ARDEA2027.</p>
         </div>
       </div>
       <div class="cams-grid">
-        <div class="cam-card">
-          <div class="cam-status">🔴 CAM 01 — Pollaio & Papere</div>
-          <div class="cam-sub">Attiva H24 • Audio & Video AI</div>
-        </div>
-        <div class="cam-card">
-          <div class="cam-status">🟡 CAM 02 — Conigli & Recinto</div>
-          <div class="cam-sub">Prossima attivazione</div>
-        </div>
-        <div class="cam-card">
-          <div class="cam-status">🟡 CAM 03 — Cavalla Luna & Ulivi</div>
-          <div class="cam-sub">Prossima attivazione</div>
-        </div>
-        <div class="cam-card">
-          <div class="cam-status">🟡 CAM 04 — Orti Rialzati</div>
-          <div class="cam-sub">Prossima attivazione</div>
-        </div>
+        <div class="cam-card"><div class="cam-status">🔴 CAM 01 — Pollaio & Papere</div><div class="cam-sub">Attiva H24 • Audio & Video AI</div></div>
+        <div class="cam-card"><div class="cam-status">🟡 CAM 02 — Conigli & Recinto</div><div class="cam-sub">Prossima attivazione</div></div>
+        <div class="cam-card"><div class="cam-status">🟡 CAM 03 — Cavalla Luna & Ulivi</div><div class="cam-sub">Prossima attivazione</div></div>
+        <div class="cam-card"><div class="cam-status">🟡 CAM 04 — Orti Rialzati</div><div class="cam-sub">Prossima attivazione</div></div>
       </div>
     </div>
   </div>
@@ -147,7 +90,7 @@ codice anteprima gratuito ARDEA2027.</p>
       document.getElementById('live-dashboard').style.display = 'block';
       var iframe = document.getElementById('iframe-live');
       if (iframe && !iframe.src) {
-        iframe.src = 'https://www.youtube.com/embed/' + YOUTUBE_LIVE_ID + '?autoplay=1&mute=1';
+        iframe.src = 'https://youtube.com' + YOUTUBE_LIVE_ID + '?autoplay=1&mute=1';
       }
       aggiornaTelecronaca();
     }
@@ -162,9 +105,7 @@ codice anteprima gratuito ARDEA2027.</p>
     }
     document.getElementById('btn-entra').addEventListener('click', verificaCodice);
     try {
-      if (localStorage.getItem('agroflix_pass') === 'ARDEA2027') {
-        mostraDashboard();
-      }
+      if (localStorage.getItem('agroflix_pass') === 'ARDEA2027') mostraDashboard();
     } catch (e) {}
     async function aggiornaTelecronaca() {
       try {
@@ -178,12 +119,8 @@ codice anteprima gratuito ARDEA2027.</p>
         }
         box.innerHTML = lista.map(function(item) {
           return '<div style="padding: 12px 0; border-bottom: 1px solid #2e3b2b; line-height: 1.55;">' +
-            '<div style="font-size: 0.9rem; margin-bottom: 4px;">' +
-              '<strong style="color: #f4c430;">[' + item.ora + ']</strong> ' +
-              '<span style="color: #a3b19f;">[' + (item.canale || 'Cam 01 - Pollaio & Papere') + ']</span>' +
-            '</div>' +
-            '<div style="white-space: pre-line; color: #f4f7f2;">' + item.testo + '</div>' +
-          '</div>';
+            '<div style="font-size: 0.9rem; margin-bottom: 4px;"><strong style="color: #f4c430;">[' + item.ora + ']</strong> <span style="color: #a3b19f;">[' + (item.canale || 'Cam 01 - Pollaio & Papere') + ']</span></div>' +
+            '<div style="white-space: pre-line; color: #f4f7f2;">' + item.testo + '</div></div>';
         }).join('');
       } catch (e) {
         console.error('Errore lettura telecronaca:', e);
@@ -207,18 +144,13 @@ codice anteprima gratuito ARDEA2027.</p>
       var esito = document.getElementById('esito-snack');
       esito.innerText = 'Invio comando a ' + animale + '...';
       try {
-        var opzioni = {
+        var res = await fetch('/api/eroga-cibo', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ animale: animale, passCode: CODICE_SNACK })
-        };
-        var res = await fetch('/api/eroga-cibo', opzioni);
+        });
         var dati = await res.json();
-        if (dati.ok) {
-          esito.innerText = 'Comando inviato: ' + dati.messaggio;
-        } else {
-          esito.innerText = 'Avviso: ' + dati.errore;
-        }
+        esito.innerText = dati.ok ? 'Comando inviato: ' + dati.messaggio : 'Avviso: ' + dati.errore;
       } catch (err) {
         esito.innerText = 'Errore di rete: ' + err.message;
       }
