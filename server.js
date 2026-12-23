@@ -173,31 +173,36 @@ async function avviaStreamYouTube() {
   }
 
   console.log('Avvio stream VIGI (stream2) verso YouTube Live...');
-  const proc = spawn(ffmpegPath, [
+    const proc = spawn(ffmpegPath, [
     '-loglevel', 'warning',
     '-threads', '1',
     '-rtsp_transport', 'tcp',
     '-i', rtsp,
     '-map', '0:v:0',
     '-map', '0:a:0?',
-    '-vf', 'scale=854:480:in_range=pc:out_range=tv',
+    '-vf', 'scale=640:360:in_range=pc:out_range=tv',
+    '-r', '15',
     '-color_range', 'tv',
     '-c:v', 'libx264',
     '-preset', 'ultrafast',
     '-tune', 'zerolatency',
     '-threads', '1',
     '-pix_fmt', 'yuv420p',
-    '-b:v', '1000k',
-    '-maxrate', '1000k',
-    '-bufsize', '1500k',
-    '-g', '50',
+    '-b:v', '600k',
+    '-minrate', '600k',
+    '-maxrate', '600k',
+    '-bufsize', '1200k',
+    '-nal-hrd', 'cbr',
+    '-g', '30',
+    '-keyint_min', '30',
     '-c:a', 'aac',
     '-ar', '44100',
     '-ac', '2',
-    '-b:a', '96k',
+    '-b:a', '64k',
     '-f', 'flv',
     rtmpTarget
   ]);
+
 
   proc.stderr.on('data', (chunk) => {
     console.error('[FFMPEG YT]', chunk.toString().trim());
