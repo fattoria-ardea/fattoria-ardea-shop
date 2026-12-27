@@ -152,13 +152,11 @@ Rispondi OBBLIGATORIAMENTE su due righe (prima in italiano e subito sotto la tra
 }
 
 async function avviaStreamYouTube() {
-  const rtspBase = process.env.RTSP_CAM1 || process.env.RTSP_POLLAIO;
+  const rtsp = process.env.RTSP_CAM1 || process.env.RTSP_POLLAIO;
   const rtmpOriginale = process.env.YOUTUBE_RTMP_URL;
-  if (!rtspBase || !rtmpOriginale) return;
+  if (!rtsp || !rtmpOriginale) return;
 
-  const rtsp = rtspBase.replace(/\/stream1(\b|$)/, '/stream2$1');
   let rtmpTarget = rtmpOriginale;
-
   try {
     const parsed = new URL(rtmpOriginale);
     const { address } = await dns.lookup(parsed.hostname, { family: 4 });
@@ -168,29 +166,14 @@ async function avviaStreamYouTube() {
     console.error('Errore DNS YouTube RTMP:', e.message);
   }
 
-  console.log('Avvio stream VIGI (stream2) verso YouTube Live...');
+  console.log('Avvio stream VIGI (stream1 H264 copy) verso YouTube Live...');
   const proc = spawn(ffmpegPath, [
     '-loglevel', 'warning',
-    '-threads', '1',
     '-rtsp_transport', 'tcp',
     '-i', rtsp,
     '-map', '0:v:0',
     '-map', '0:a:0?',
-    '-vf', 'scale=854:480:in_range=pc:out_range=tv',
-    '-r', '20',
-    '-color_range', 'tv',
-    '-c:v', 'libx264',
-    '-preset', 'ultrafast',
-    '-tune', 'zerolatency',
-    '-threads', '1',
-    '-pix_fmt', 'yuv420p',
-    '-b:v', '1200k',
-    '-minrate', '1200k',
-    '-maxrate', '1200k',
-    '-bufsize', '2400k',
-    '-nal-hrd', 'cbr',
-    '-g', '40',
-    '-keyint_min', '40',
+    '-c:v', 'copy',
     '-c:a', 'aac',
     '-ar', '44100',
     '-ac', '2',
@@ -208,6 +191,7 @@ async function avviaStreamYouTube() {
     setTimeout(avviaStreamYouTube, 15000);
   });
 }
+
 
 app.get('/api/telecronaca', (req, res) => {
   res.json(diarioLive);
