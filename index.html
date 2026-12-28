@@ -612,5 +612,39 @@ function apriCarrello() { const tot = carrello.reduce((a, b) => a + b.prezzo, 0)
 function chiudiCarrello() { document.getElementById('cart-modal').classList.remove('open'); }
 function inviaOrdineWhatsApp() { prenotaWhatsAppDiretto('Ordine: ' + carrello.map(x => x.nome).join(', ')); }
 function annaffiaOrtoLive() { alert(document.getElementById('codice-orto').value === 'ARDEA2027' ? 'Irrigazione avviata!' : 'Codice errato'); }
-function daiCiboLive() { alert(document.getElementById('codice-cibo').value === 'ARDEA2027' ? 'Mangime erogato!' : 'Codice errato'); }
+    async function daiCiboLive() {
+      const input = document.getElementById('codice-cibo');
+      const bottone = document.getElementById('btn-cibo-galline');
+      const stato = document.getElementById('stato-cibo');
+      const passCode = String(input ? input.value : '').trim().toUpperCase();
+
+      if (!passCode) {
+        if (stato) stato.textContent = 'Inserisci prima il codice Pass Live.';
+        return;
+      }
+
+      if (bottone) bottone.disabled = true;
+      if (stato) stato.textContent = 'Invio comando al pollaio...';
+
+      try {
+        const res = await fetch('/api/eroga-cibo', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ animale: 'galline', passCode })
+        });
+        const dati = await res.json().catch(() => ({}));
+
+        if (res.ok && dati.ok) {
+          if (stato) stato.textContent = `${dati.messaggio} (+10 Punti Fattoria)`;
+        } else if (stato) {
+          stato.textContent = dati.errore || `Errore server (${res.status})`;
+        }
+      } catch (err) {
+        if (stato) stato.textContent = 'Errore di connessione.';
+      } finally {
+        if (bottone) bottone.disabled = false;
+      }
+    }
+</script></body></html>
+
 </script></body></html>
